@@ -93,7 +93,26 @@ describe.skipIf(!url || !secret || !key)('Live Phase 2 data security and imports
     expect((await users.student.api.storage.from('question-papers').upload(path, file, { contentType: 'application/pdf' })).error).not.toBeNull();
     expect((await users.admin.api.storage.from('question-papers').upload(path, file, { contentType: 'application/pdf' })).error).toBeNull();
     stored.push(path);
+    expect((await users.student.api.storage.from('question-papers').createSignedUrl(path, 60)).data?.signedUrl).toBeFalsy();
+    const subject = await service.from('subjects').select('id').eq('code', subjectA).single();
+    expect((await users.admin.api.from('question_papers').insert({ subject_id: subject.data?.id ?? '', year: 2025, title: 'Test paper', file_path: path })).error).toBeNull();
     expect((await users.student.api.storage.from('question-papers').createSignedUrl(path, 60)).data?.signedUrl).toBeTruthy();
     expect((await anonymous.storage.from('question-papers').createSignedUrl(path, 60)).data?.signedUrl).toBeFalsy();
+    await service.from('profiles').update({ must_change_password: true }).eq('id', users.teacher.id);
+    expect((await users.teacher.api.from('question_papers').select('id').eq('file_path', path)).data).toEqual([]);
+    expect((await users.teacher.api.storage.from('question-papers').createSignedUrl(path, 60)).data?.signedUrl).toBeFalsy();
+    await service.from('profiles').update({ must_change_password: false }).eq('id', users.teacher.id);
+    await service.from('question_papers').delete().eq('file_path', path);
+  }, 30000);
+  it('hides draft cycles and their assessments from students and teachers', async () => {
+    for (const role of ['teacher', 'student'] as const) {
+      expect((await users[role].api.from('exam_cycles').select('id').eq('id', cycleId)).data).toEqual([]);
+      expect((await users[role].api.from('assessments').select('id').eq('id', assessmentId)).data).toEqual([]);
+    }
+    expect((await users.admin.api.from('exam_cycles').update({ status: 'active' }).eq('id', cycleId)).error).toBeNull();
+    for (const role of ['teacher', 'student'] as const) {
+      expect((await users[role].api.from('exam_cycles').select('id').eq('id', cycleId)).data).toHaveLength(1);
+      expect((await users[role].api.from('assessments').select('id').eq('id', assessmentId)).data).toHaveLength(1);
+    }
   }, 30000);
 });
