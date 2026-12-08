@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { PasswordField } from '@/components/ui/PasswordField';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { addUserSchema, type AddUserInput } from '../api/user-schema';
 import { createUser } from '../api/users.functions';
@@ -21,7 +22,7 @@ export function AddUserForm({ open, onOpenChange }: { open: boolean; onOpenChang
       <label className="form-field" htmlFor="new-email">Email address<input id="new-email" type="email" autoComplete="email" {...form.register('email')} /></label>
       {form.formState.errors.email && <p className="text-xs text-danger">{form.formState.errors.email.message}</p>}
       <label className="form-field" htmlFor="new-role">Role</label><Select defaultValue="student" onValueChange={role => { if (role === 'admin' || role === 'teacher' || role === 'student') form.setValue('role', role); }}><SelectTrigger id="new-role"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="student">Student</SelectItem><SelectItem value="teacher">Teacher</SelectItem><SelectItem value="admin">Admin</SelectItem></SelectContent></Select>
-      <label className="form-field" htmlFor="new-password">Temporary password<input id="new-password" type="password" autoComplete="new-password" {...form.register('password')} /></label>
+      <PasswordField label="Temporary password" id="new-password" autoComplete="new-password" {...form.register('password')} />
       {form.formState.errors.password && <p className="text-xs text-danger">{form.formState.errors.password.message}</p>}
       {mutation.error && <p role="alert" className="my-4 text-sm text-danger">{mutation.error.message}</p>}
       <div className="mt-6 flex justify-end gap-2"><Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button><Button disabled={mutation.isPending} type="submit">{mutation.isPending ? 'Adding…' : 'Add user'}</Button></div>

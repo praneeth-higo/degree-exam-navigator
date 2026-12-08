@@ -43,3 +43,4 @@ use the editor.
 - Store roles only in protected user_roles, joining them into the account model; editable profile fields must not confer privileges.
 - Admin and password operations use authenticated server functions with verified users; privileged clients are dynamically loaded after authorization and sensitive writes plus audit records use atomic RPCs.
 - The root AuthProvider owns the single session listener and account query; logout cancels and clears protected queries before clearing the session and replacing navigation.
+- Reuse PasswordField for password inputs so local visibility controls preserve form registration and never submit the form.

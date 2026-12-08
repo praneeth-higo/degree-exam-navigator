@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { useNavigate } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
+import { PasswordField } from '@/components/ui/PasswordField';
 import { changePassword } from '../api/password.functions';
 import { getIdentity, identityKey } from '../api/identity';
 import { useAuth } from '../AuthProvider';
@@ -32,9 +33,9 @@ export function PasswordForm({ recovery = false }: { recovery?: boolean }) {
   return <form onSubmit={submit}><h2 className="page-title">{recovery ? 'Reset password' : 'Change password'}</h2>
     <p className="page-description">{recovery ? 'Choose a new password for your account.' : 'Set a new password to continue to your account.'}</p>
     {error && <p role="alert" className="mt-4 text-sm text-danger">{error}</p>}
-    {!recovery && <label className="form-field" htmlFor="current">Current password<input required id="current" name="current" type="password" autoComplete="current-password" /></label>}
-    <label className="form-field" htmlFor="password">New password<input required minLength={8} maxLength={72} id="password" name="password" type="password" autoComplete="new-password" /></label>
-    <label className="form-field" htmlFor="confirm">Confirm new password<input required id="confirm" name="confirm" type="password" autoComplete="new-password" /></label>
+    {!recovery && <PasswordField label="Current password" required id="current" name="current" autoComplete="current-password" />}
+    <PasswordField label="New password" required minLength={8} maxLength={72} id="password" name="password" autoComplete="new-password" />
+    <PasswordField label="Confirm new password" required id="confirm" name="confirm" autoComplete="new-password" />
     <Button className="w-full h-11" disabled={mutation.isPending} type="submit">{mutation.isPending ? 'Saving…' : 'Save password'}</Button>
     <Button className="mt-4 w-full" variant="ghost" type="button" onClick={() => void auth.signOut()}>Log out</Button>
   </form>;
