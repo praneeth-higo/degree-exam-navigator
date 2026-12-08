@@ -1,3 +1,8 @@
+import designStyles from "../styles.css?raw";
+
+// The fallback has no app stylesheet; reuse its token definitions without JS or network dependencies.
+const designTokens = designStyles.match(/:root\s*\{[^}]+\}/)?.[0] ?? "";
+
 export function renderErrorPage(): string {
   return `<!doctype html>
 <html lang="en">
@@ -5,15 +10,17 @@ export function renderErrorPage(): string {
     <meta charset="utf-8" />
     <title>This page didn't load</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" />
     <style>
-      body { font: 15px/1.5 system-ui, -apple-system, sans-serif; background: #fafafa; color: #111; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
+      ${designTokens}
+      body { font: 15px/1.5 Roboto, system-ui, sans-serif; background: var(--background); color: var(--foreground); display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 1.5rem; }
       .card { max-width: 28rem; width: 100%; text-align: center; padding: 2rem; }
       h1 { font-size: 1.25rem; margin: 0 0 0.5rem; }
-      p { color: #4b5563; margin: 0 0 1.5rem; }
+      p { color: var(--muted-foreground); margin: 0 0 1.5rem; }
       .actions { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
       a, button { padding: 0.5rem 1rem; border-radius: 0.375rem; font: inherit; cursor: pointer; text-decoration: none; border: 1px solid transparent; }
-      .primary { background: #111; color: #fff; }
-      .secondary { background: #fff; color: #111; border-color: #d1d5db; }
+      .primary { background: var(--ink); color: var(--surface); }
+      .secondary { background: var(--surface); color: var(--ink); border-color: var(--border); }
     </style>
   </head>
   <body>

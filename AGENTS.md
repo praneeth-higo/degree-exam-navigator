@@ -37,3 +37,5 @@ use the editor.
 - Use `/$role` for the shared portal layout, `/$role/dashboard` for dashboards and a validated `/$role/$page` leaf for configured future features; typed links preserve navigation while unknown roles and pages return not found.
 - Use the supported TanStack Start runtime and server functions for future server work rather than replacing the framework or adding Supabase Edge Functions; the deployed environment must remain compatible with the project's hosting.
 - Keep role dashboard wrappers under `src/features/<role>/components` and reusable dashboard sections under shared components; presentation stays modular and mock data remains separate.
+- Keep remembered desktop collapse state in AppShell and switch to a route-closing drawer below 1024px; this preserves desktop preferences while navigating on smaller screens.
+- Reuse the global stylesheet's root token definitions in standalone fallback HTML; this prevents a separate error-page palette from drifting.
