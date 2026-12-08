@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796721079159,
+      "tag": "0000_phase1_accounts_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796721329372,
+      "tag": "0001_restrict_account_table_grants",
+      "breakpoints": true
+    }
+  ]
+}

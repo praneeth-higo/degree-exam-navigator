@@ -20,7 +20,7 @@ describe("App routing", () => {
     for (const role of roles) {
       for (const page of getPages(role)) {
         expect(router.matchRoutes(page.path).at(-1)?.routeId).toBe(
-          page.path.endsWith("/dashboard") ? "/$role/dashboard" : "/$role/$page",
+          page.path.endsWith("/dashboard") ? "/_authenticated/$role/dashboard" : "/_authenticated/$role/$page",
         );
       }
     }

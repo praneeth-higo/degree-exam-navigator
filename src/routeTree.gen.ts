@@ -10,19 +10,38 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as RoleRouteImport } from './routes/$role'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ChangePasswordRouteImport } from './routes/change-password'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as RolePageRouteImport } from './routes/$role.$page'
-import { Route as RoleDashboardRouteImport } from './routes/$role.dashboard'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedRoleRouteImport } from './routes/_authenticated/$role'
+import { Route as AuthenticatedRolePageRouteImport } from './routes/_authenticated/$role.$page'
+import { Route as AuthenticatedRoleDashboardRouteImport } from './routes/_authenticated/$role.dashboard'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RoleRoute = RoleRouteImport.update({
-  id: '/$role',
-  path: '/$role',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangePasswordRoute = ChangePasswordRouteImport.update({
+  id: '/change-password',
+  path: '/change-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -30,52 +49,108 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const RolePageRoute = RolePageRouteImport.update({
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRoleRoute = AuthenticatedRoleRouteImport.update({
+  id: '/$role',
+  path: '/$role',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRolePageRoute = AuthenticatedRolePageRouteImport.update({
   id: '/$page',
   path: '/$page',
-  getParentRoute: () => RoleRoute,
+  getParentRoute: () => AuthenticatedRoleRoute,
 } as any)
-const RoleDashboardRoute = RoleDashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => RoleRoute,
-} as any)
+const AuthenticatedRoleDashboardRoute =
+  AuthenticatedRoleDashboardRouteImport.update({
+    id: '/dashboard',
+    path: '/dashboard',
+    getParentRoute: () => AuthenticatedRoleRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/$role': typeof RoleRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/change-password': typeof ChangePasswordRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
-  '/$role/$page': typeof RolePageRoute
-  '/$role/dashboard': typeof RoleDashboardRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/$role': typeof AuthenticatedRoleRouteWithChildren
+  '/$role/$page': typeof AuthenticatedRolePageRoute
+  '/$role/dashboard': typeof AuthenticatedRoleDashboardRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/$role': typeof RoleRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/change-password': typeof ChangePasswordRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
-  '/$role/$page': typeof RolePageRoute
-  '/$role/dashboard': typeof RoleDashboardRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/$role': typeof AuthenticatedRoleRouteWithChildren
+  '/$role/$page': typeof AuthenticatedRolePageRoute
+  '/$role/dashboard': typeof AuthenticatedRoleDashboardRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/$role': typeof RoleRouteWithChildren
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/change-password': typeof ChangePasswordRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
-  '/$role/$page': typeof RolePageRoute
-  '/$role/dashboard': typeof RoleDashboardRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/$role': typeof AuthenticatedRoleRouteWithChildren
+  '/_authenticated/$role/$page': typeof AuthenticatedRolePageRoute
+  '/_authenticated/$role/dashboard': typeof AuthenticatedRoleDashboardRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$role' | '/login' | '/$role/$page' | '/$role/dashboard'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/change-password'
+    | '/forgot-password'
+    | '/login'
+    | '/reset-password'
+    | '/$role'
+    | '/$role/$page'
+    | '/$role/dashboard'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$role' | '/login' | '/$role/$page' | '/$role/dashboard'
+  to:
+    | '/'
+    | '/auth'
+    | '/change-password'
+    | '/forgot-password'
+    | '/login'
+    | '/reset-password'
+    | '/$role'
+    | '/$role/$page'
+    | '/$role/dashboard'
   id:
-    '__root__' | '/' | '/$role' | '/login' | '/$role/$page' | '/$role/dashboard'
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/change-password'
+    | '/forgot-password'
+    | '/login'
+    | '/reset-password'
+    | '/_authenticated/$role'
+    | '/_authenticated/$role/$page'
+    | '/_authenticated/$role/dashboard'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  RoleRoute: typeof RoleRouteWithChildren
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ChangePasswordRoute: typeof ChangePasswordRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -87,11 +162,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$role': {
-      id: '/$role'
-      path: '/$role'
-      fullPath: '/$role'
-      preLoaderRoute: typeof RoleRouteImport
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/change-password': {
+      id: '/change-password'
+      path: '/change-password'
+      fullPath: '/change-password'
+      preLoaderRoute: typeof ChangePasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -101,39 +197,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/$role/$page': {
-      id: '/$role/$page'
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/$role': {
+      id: '/_authenticated/$role'
+      path: '/$role'
+      fullPath: '/$role'
+      preLoaderRoute: typeof AuthenticatedRoleRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/$role/$page': {
+      id: '/_authenticated/$role/$page'
       path: '/$page'
       fullPath: '/$role/$page'
-      preLoaderRoute: typeof RolePageRouteImport
-      parentRoute: typeof RoleRoute
+      preLoaderRoute: typeof AuthenticatedRolePageRouteImport
+      parentRoute: typeof AuthenticatedRoleRoute
     }
-    '/$role/dashboard': {
-      id: '/$role/dashboard'
+    '/_authenticated/$role/dashboard': {
+      id: '/_authenticated/$role/dashboard'
       path: '/dashboard'
       fullPath: '/$role/dashboard'
-      preLoaderRoute: typeof RoleDashboardRouteImport
-      parentRoute: typeof RoleRoute
+      preLoaderRoute: typeof AuthenticatedRoleDashboardRouteImport
+      parentRoute: typeof AuthenticatedRoleRoute
     }
   }
 }
 
-interface RoleRouteChildren {
-  RolePageRoute: typeof RolePageRoute
-  RoleDashboardRoute: typeof RoleDashboardRoute
+interface AuthenticatedRoleRouteChildren {
+  AuthenticatedRolePageRoute: typeof AuthenticatedRolePageRoute
+  AuthenticatedRoleDashboardRoute: typeof AuthenticatedRoleDashboardRoute
 }
 
-const RoleRouteChildren: RoleRouteChildren = {
-  RolePageRoute: RolePageRoute,
-  RoleDashboardRoute: RoleDashboardRoute,
+const AuthenticatedRoleRouteChildren: AuthenticatedRoleRouteChildren = {
+  AuthenticatedRolePageRoute: AuthenticatedRolePageRoute,
+  AuthenticatedRoleDashboardRoute: AuthenticatedRoleDashboardRoute,
 }
 
-const RoleRouteWithChildren = RoleRoute._addFileChildren(RoleRouteChildren)
+const AuthenticatedRoleRouteWithChildren =
+  AuthenticatedRoleRoute._addFileChildren(AuthenticatedRoleRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedRoleRoute: typeof AuthenticatedRoleRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedRoleRoute: AuthenticatedRoleRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  RoleRoute: RoleRouteWithChildren,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ChangePasswordRoute: ChangePasswordRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

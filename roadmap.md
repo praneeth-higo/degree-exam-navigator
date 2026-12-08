@@ -29,3 +29,15 @@ Future-page delivery phases were not provided; placeholders say "Phase 1 or late
 Audit changes: dialog, alert-dialog, drawer and sheet overlays now use `bg-ink/80` instead of `bg-black/80`; standalone error-page background, text, buttons and borders reuse global tokens instead of eight hex literals, and its font is Roboto. Existing chart hex strings are attribute selectors matching library defaults, not color assignments; their output already uses tokens and is unchanged. No other color bypasses were found in app source.
 
 Skipped: database, authentication, later-phase features and unrelated layout/copy/palette changes.
+
+## Phase 1: Accounts and base security
+
+- [x] Confirm profiles, connect Cloud and disable public signup.
+- [x] Apply profiles, separate roles and immutable audit-log migration with restrictive grants/RLS.
+- [x] Implement real login, password recovery, forced password change and portal guards.
+- [x] Replace development switcher and mock account menu with real profile/logout.
+- [x] Add admin account listing, filters, creation and active-status controls.
+- [x] Write security report; 27 tests pass and real signed-in browser flows verified.
+- [x] Provision first administrator for emsadminmvp@gmail.com and send password setup link.
+
+Pending external verification: owner clicks the delivered recovery email after publishing; inbox delivery and recovery-link end-to-end are not verified. No other exam features were added.

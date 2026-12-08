@@ -29,13 +29,17 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## Phase 0 architecture
+## Portal architecture
 
 - Keep portal types in `src/lib/portal-types.ts`, navigation in one typed `src/config/nav.ts`, and demo data in `src/mocks/`; separating these lets all portals share the same structure without server dependencies.
 - Map design variables through `src/styles.css` using Tailwind v4 and load external fonts through the root route head; legacy Tailwind config and HTML entry edits are not the framework's configuration points.
-- Phase 0 is presentation-only: do not add database tables or authentication; role visibility is a preview behavior, not an authorization boundary.
-- Use `/$role` for the shared portal layout, `/$role/dashboard` for dashboards and a validated `/$role/$page` leaf for configured future features; typed links preserve navigation while unknown roles and pages return not found.
+- Phase 1 uses app-owned Cloud email/password sessions; all portal routes live beneath the client-only _authenticated gate to prevent SSR session redirect loops.
+- Preserve /$role URLs under _authenticated; the shared role layout enforces active status, mandatory password change and role matching before rendering.
 - Use the supported TanStack Start runtime and server functions for future server work rather than replacing the framework or adding Supabase Edge Functions; the deployed environment must remain compatible with the project's hosting.
 - Keep role dashboard wrappers under `src/features/<role>/components` and reusable dashboard sections under shared components; presentation stays modular and mock data remains separate.
 - Keep remembered desktop collapse state in AppShell and switch to a route-closing drawer below 1024px; this preserves desktop preferences while navigating on smaller screens.
 - Reuse the global stylesheet's root token definitions in standalone fallback HTML; this prevents a separate error-page palette from drifting.
+
+- Store roles only in protected user_roles, joining them into the account model; editable profile fields must not confer privileges.
+- Admin and password operations use authenticated server functions with verified users; privileged clients are dynamically loaded after authorization and sensitive writes plus audit records use atomic RPCs.
+- The root AuthProvider owns the single session listener and account query; logout cancels and clears protected queries before clearing the session and replacing navigation.
