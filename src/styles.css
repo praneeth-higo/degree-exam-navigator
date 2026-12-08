@@ -5,15 +5,20 @@
 
 :root {
   --ink: oklch(0.20438 0.00426 264.474);
-  --gold: oklch(0.71515 0.10110 77.825);
-  --gold-hover: oklch(0.65457 0.09963 76.561);
-  --gold-press: oklch(0.59619 0.09455 76.488);
-  --gold-text: oklch(0.53074 0.09050 75.751);
-  --cream: oklch(0.94936 0.01701 76.111);
-  --cream-tint: oklch(0.96986 0.01921 80.120);
-  --background: oklch(0.97706 0.00737 80.721);
+  --brand: oklch(0.69591 0.19512 46.152);
+  --brand-hover: oklch(0.64681 0.18330 45.522);
+  --brand-press: oklch(0.59329 0.16770 45.675);
+  --brand-text: oklch(0.50896 0.14168 46.609);
+  /* Compatibility aliases keep shared controls on the updated palette. */
+  --gold: var(--brand);
+  --gold-hover: var(--brand-hover);
+  --gold-press: var(--brand-press);
+  --gold-text: var(--brand-text);
+  --cream: oklch(0.96715 0 0);
+  --cream-tint: oklch(0.97057 0.01953 65.149);
+  --background: oklch(0.98510 0 0);
   --surface: oklch(1 0 0);
-  --border: oklch(0.90753 0.02290 78.210);
+  --border: oklch(0.92191 0 0);
   --muted-foreground: oklch(0.5278 0 0);
   --success: oklch(0.61854 0.15280 149.107);
   --danger: oklch(0.58909 0.19605 25.586);
@@ -34,13 +39,13 @@
   --muted: var(--cream); --accent: var(--cream-tint); --accent-foreground: var(--ink);
   --destructive: var(--danger); --destructive-foreground: var(--surface);
   --input: var(--border); --ring: var(--gold-text);
-  --sidebar: var(--ink); --sidebar-foreground: var(--cream);
-  --sidebar-muted: color-mix(in oklab, var(--surface) 56%, var(--ink));
-  --sidebar-hover: color-mix(in oklab, var(--surface) 8%, var(--ink));
-  --sidebar-border: color-mix(in oklab, var(--surface) 12%, var(--ink));
+  --sidebar: var(--cream); --sidebar-foreground: var(--ink);
+  --sidebar-muted: var(--muted-foreground);
+  --sidebar-hover: var(--border);
+  --sidebar-border: var(--border);
 }
 @theme inline {
-  --font-sans: "Satoshi", system-ui, sans-serif;
+  --font-sans: "Roboto", system-ui, sans-serif;
   --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 8px;
   --color-background: var(--background); --color-foreground: var(--foreground);
   --color-card: var(--card); --color-card-foreground: var(--card-foreground);
@@ -70,7 +75,7 @@
 .portal-shell { --rail-width: 248px; min-height: 100dvh; }
 .portal-shell.is-collapsed { --rail-width: 64px; }
 .portal-main { margin-left: var(--rail-width); min-width: 0; }
-.portal-sidebar { position: fixed; inset: 0 auto 0 0; width: var(--rail-width); background: var(--ink); color: var(--cream); display: flex; flex-direction: column; z-index: 30; }
+.portal-sidebar { position: fixed; inset: 0 auto 0 0; width: var(--rail-width); background: var(--sidebar); color: var(--sidebar-foreground); border-right: 1px solid var(--sidebar-border); display: flex; flex-direction: column; z-index: 30; }
 .sidebar-brand { height: 88px; display: flex; gap: 11px; align-items: center; padding: 0 24px; overflow: hidden; flex-shrink: 0; }
 .brand-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 6px; background: var(--gold); color: var(--ink); flex-shrink: 0; }
 .brand-wordmark { font-size: 21px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
@@ -148,7 +153,7 @@
 .empty-state { min-height: 360px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 14px; }
 .empty-state-icon { width: 60px; height: 60px; display: grid; place-items: center; background: var(--cream); color: var(--gold-text); border-radius: 8px; }
 .login-page { min-height: 100dvh; display: grid; grid-template-columns: 1fr 1fr; }
-.login-brand { background: var(--ink); color: var(--cream); padding: 60px; display: flex; flex-direction: column; justify-content: space-between; }
+.login-brand { background: var(--sidebar); color: var(--sidebar-foreground); padding: 60px; display: flex; flex-direction: column; justify-content: space-between; }
 .login-brand h1 { font-size: 40px; max-width: 400px; line-height: 1.3; }
 .login-form-section { display: grid; place-items: center; padding: 32px; }
 .login-form { width: 100%; max-width: 360px; }
