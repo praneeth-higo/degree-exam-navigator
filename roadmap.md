@@ -48,3 +48,8 @@ Pending external verification: owner clicks the delivered recovery email after p
 - [x] Each sign-in entry only admits accounts of its own role.
 - [x] Student and employee self-registration with college email and own password, no OTP for now (owner changed this; ID + OTP registration is postponed; for it, the admin will add allowed IDs one by one or by uploading a list). Only @college.in emails; students get in immediately, employees wait for an admin to activate them. Sign-in then opens the person's own portal.
 - [ ] Administrator password — the owner sets it from the Admin sign-in using "Forgot password"; passwords typed in chat are not applied.
+
+## Admin-only account creation
+
+- [x] Self-registration removed for students and employees (supersedes the college-email registration above); `/register` now leads to sign in.
+- [x] Admin creates student and employee accounts in Users with a temporary password; first sign-in forces a password change.

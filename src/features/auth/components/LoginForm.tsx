@@ -50,7 +50,7 @@ export function LoginForm({ notice = '', door }: { notice?: string; door?: Porta
     <PasswordField label="Password" required id="password" name="password" autoComplete="current-password" placeholder="Enter your password" />
     <div className="flex items-center justify-between gap-3"><Button variant="link" asChild className="h-auto px-0"><Link to="/forgot-password">Forgot password?</Link></Button><Button variant="link" asChild className="h-auto px-0"><Link to="/">Choose another sign in</Link></Button></div>
     <Button disabled={busy} type="submit" className="mt-4 h-11 w-full">{busy ? 'Signing in…' : 'Sign in'}<ArrowRight weight="fill" /></Button>
-    {door && door !== 'admin' && <p className="mt-4 text-center text-xs text-muted-foreground">First time here? <Link className="font-medium text-gold-text underline" to="/register" search={door === 'teacher' ? { role: 'teacher' } : {}}>Register with your college email</Link></p>}
+    {door && door !== 'admin' && <p className="mt-4 text-center text-xs text-muted-foreground">First time here? Use the email and temporary password given by the examination office; you will set your own password after signing in.</p>}
     <p className="mt-6 text-center text-[11px] text-muted-foreground">Examination office · Degree college</p>
   </form>;
 }

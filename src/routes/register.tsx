@@ -1,13 +1,6 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { AuthFrame } from '@/features/auth/components/AuthFrame';
-import { RegisterForm } from '@/features/auth/components/RegisterForm';
-import { pageHead } from '@/lib/page-head';
+import { createFileRoute, redirect } from '@tanstack/react-router';
+// Self-registration is retired: accounts are created by the admin. Old links land on the matching sign in.
 export const Route = createFileRoute('/register')({
   validateSearch: (search: Record<string, unknown>): { role?: 'teacher' } => search['role'] === 'teacher' ? { role: 'teacher' } : {},
-  head: () => pageHead('Register', 'Register for the college Exam Management System with your college email as a student or employee.'),
-  component: Register,
+  beforeLoad: ({ search }) => { throw redirect({ to: '/login', search: { role: search.role ?? 'student' }, replace: true }); },
 });
-function Register() {
-  const { role } = Route.useSearch();
-  return <AuthFrame><RegisterForm key={role ?? 'student'} door={role ?? 'student'} /></AuthFrame>;
-}

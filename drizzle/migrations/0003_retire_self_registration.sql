@@ -1,0 +1,1 @@
+DROP FUNCTION IF EXISTS public.register_self_account(uuid, text, public.app_role);
