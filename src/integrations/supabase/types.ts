@@ -14,6 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
+      assessments: {
+        Row: {
+          created_at: string
+          cycle_id: string
+          id: string
+          kind: string
+          max_marks: number
+          name: string
+          schedule_pdf_path: string | null
+          sort_order: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          cycle_id: string
+          id?: string
+          kind?: string
+          max_marks: number
+          name: string
+          schedule_pdf_path?: string | null
+          sort_order?: number
+        }
+        Update: {
+          created_at?: string
+          cycle_id?: string
+          id?: string
+          kind?: string
+          max_marks?: number
+          name?: string
+          schedule_pdf_path?: string | null
+          sort_order?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assessments_cycle_id_fkey"
+            columns: ["cycle_id"]
+            isOneToOne: false
+            referencedRelation: "exam_cycles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       audit_log: {
         Row: {
           action: string
@@ -45,6 +87,83 @@ export type Database = {
         }
         Relationships: []
       }
+      exam_cycles: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      exams: {
+        Row: {
+          assessment_id: string
+          created_at: string
+          end_time: string
+          exam_date: string
+          id: string
+          max_marks: number
+          start_time: string
+          subject_id: string
+          type: string
+          venue: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_id: string
+          created_at?: string
+          end_time: string
+          exam_date: string
+          id?: string
+          max_marks: number
+          start_time: string
+          subject_id: string
+          type?: string
+          venue?: string | null
+        }
+        Update: {
+          assessment_id?: string
+          created_at?: string
+          end_time?: string
+          exam_date?: string
+          id?: string
+          max_marks?: number
+          start_time?: string
+          subject_id?: string
+          type?: string
+          venue?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exams_assessment_id_fkey"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "assessments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exams_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -72,6 +191,158 @@ export type Database = {
           must_change_password?: boolean
         }
         Relationships: []
+      }
+      programs: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          id?: string
+          name: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      question_papers: {
+        Row: {
+          assessment_label: string | null
+          created_at: string
+          file_path: string
+          id: string
+          subject_id: string
+          title: string
+          uploaded_by: string
+          year: number
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_label?: string | null
+          created_at?: string
+          file_path: string
+          id?: string
+          subject_id: string
+          title: string
+          uploaded_by?: string
+          year: number
+        }
+        Update: {
+          assessment_label?: string | null
+          created_at?: string
+          file_path?: string
+          id?: string
+          subject_id?: string
+          title?: string
+          uploaded_by?: string
+          year?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_papers_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      students: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          is_active: boolean
+          program_id: string
+          roll_no: string
+          semester: number
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          full_name: string
+          id?: string
+          is_active?: boolean
+          program_id: string
+          roll_no: string
+          semester: number
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          is_active?: boolean
+          program_id?: string
+          roll_no?: string
+          semester?: number
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "students_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "students_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subjects: {
+        Row: {
+          code: string
+          created_at: string
+          id: string
+          name: string
+          program_id: string
+          semester: number
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          id?: string
+          name: string
+          program_id: string
+          semester: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          id?: string
+          name?: string
+          program_id?: string
+          semester?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subjects_program_id_fkey"
+            columns: ["program_id"]
+            isOneToOne: false
+            referencedRelation: "programs"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       user_roles: {
         Row: {
@@ -111,9 +382,19 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: Database["public"]["Enums"]["app_role"]
       }
+      import_schedule: {
+        Args: { _assessment_id: string; _rows: Json }
+        Returns: Json
+      }
+      import_students: { Args: { _rows: Json }; Returns: Json }
+      import_subjects: { Args: { _rows: Json }; Returns: Json }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_student: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_teacher: { Args: Record<PropertyKey, never>; Returns: boolean }
+      link_student_login: {
+        Args: { _actor_id: string; _student_id: string; _user_id: string }
+        Returns: undefined
+      }
       log_action: {
         Args: {
           _action: string

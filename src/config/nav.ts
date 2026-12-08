@@ -52,7 +52,7 @@ export const nav: readonly NavItem[] = [
     item("admin", "A13", "Audit log", ClockCounterClockwise, "audit-log"),
   ]),
   group("admin", "admin-exams", "Exams", ClipboardText, [
-    item("admin", "A3", "Cycles & schedule", CalendarDots, "schedule"),
+    item("admin", "A3", "Cycles & schedule", CalendarDots, "cycles"),
     item("admin", "A7", "Online exam setup", Desktop, "online-exam"),
     item("admin", "A8", "Lab setup", Flask, "lab"),
     item("admin", "A9", "Past papers", Files, "past-papers"),
