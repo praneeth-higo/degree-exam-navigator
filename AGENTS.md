@@ -44,3 +44,6 @@ use the editor.
 - Admin and password operations use authenticated server functions with verified users; privileged clients are dynamically loaded after authorization and sensitive writes plus audit records use atomic RPCs.
 - The root AuthProvider owns the single session listener and account query; logout cancels and clears protected queries before clearing the session and replacing navigation.
 - Reuse PasswordField for password inputs so local visibility controls preserve form registration and never submit the form.
+- Sign-in entries live in `src/features/auth/api/login-doors.ts`; the landing cards, `/login?role=` and the role-match check all read it so the entries cannot drift apart.
+- Self-registration goes through the public `registerAccount` server function plus the service-role-only `register_self_account` RPC, with public signup kept disabled; the server decides role and activation so a browser cannot grant itself access.
+- The accepted registration email ending is one constant in `src/config/registration.ts`, shared by the form and the server validator.

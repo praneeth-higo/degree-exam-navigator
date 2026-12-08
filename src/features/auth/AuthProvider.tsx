@@ -25,7 +25,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (event === 'SIGNED_OUT') {
         setRecovery(false);
         queryClient.clear();
-        void navigate({ to: '/login', replace: true });
+        // A sign-in form that rejects an account signs it out itself; keep it and its message in place.
+        if (window.location.pathname !== '/login') void navigate({ to: '/login', replace: true });
       } else {
         void queryClient.invalidateQueries();
       }

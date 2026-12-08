@@ -15,6 +15,13 @@
       "when": 1796721329372,
       "tag": "0001_restrict_account_table_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796722147903,
+      "tag": "0002_self_registration",
+      "breakpoints": true
     }
   ]
 }

@@ -124,6 +124,14 @@ export type Database = {
         }
         Returns: undefined
       }
+      register_self_account: {
+        Args: {
+          _full_name: string
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: undefined
+      }
       set_account_status: {
         Args: { _active: boolean; _actor_id: string; _user_id: string }
         Returns: undefined

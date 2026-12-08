@@ -41,3 +41,10 @@ Skipped: database, authentication, later-phase features and unrelated layout/cop
 - [x] Provision first administrator for emsadminmvp@gmail.com and send password setup link.
 
 Pending external verification: owner clicks the delivered recovery email after publishing; inbox delivery and recovery-link end-to-end are not verified. No other exam features were added.
+
+## Portal chooser and role sign-ins
+
+- [x] First screen with Student, Employee and Admin sign-in entries and a spotlight list (sample notices).
+- [x] Each sign-in entry only admits accounts of its own role.
+- [x] Student and employee self-registration with college email and own password, no OTP for now (owner changed this; ID + OTP registration is postponed; for it, the admin will add allowed IDs one by one or by uploading a list). Only @college.in emails; students get in immediately, employees wait for an admin to activate them. Sign-in then opens the person's own portal.
+- [ ] Administrator password — the owner sets it from the Admin sign-in using "Forgot password"; passwords typed in chat are not applied.
