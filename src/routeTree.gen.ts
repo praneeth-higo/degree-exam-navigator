@@ -10,33 +10,72 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as RoleRouteImport } from './routes/$role'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RolePageRouteImport } from './routes/$role.$page'
+import { Route as RoleDashboardRouteImport } from './routes/$role.dashboard'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoleRoute = RoleRouteImport.update({
+  id: '/$role',
+  path: '/$role',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RolePageRoute = RolePageRouteImport.update({
+  id: '/$page',
+  path: '/$page',
+  getParentRoute: () => RoleRoute,
+} as any)
+const RoleDashboardRoute = RoleDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => RoleRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$role': typeof RoleRouteWithChildren
+  '/login': typeof LoginRoute
+  '/$role/$page': typeof RolePageRoute
+  '/$role/dashboard': typeof RoleDashboardRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$role': typeof RoleRouteWithChildren
+  '/login': typeof LoginRoute
+  '/$role/$page': typeof RolePageRoute
+  '/$role/dashboard': typeof RoleDashboardRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$role': typeof RoleRouteWithChildren
+  '/login': typeof LoginRoute
+  '/$role/$page': typeof RolePageRoute
+  '/$role/dashboard': typeof RoleDashboardRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/$role' | '/login' | '/$role/$page' | '/$role/dashboard'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/$role' | '/login' | '/$role/$page' | '/$role/dashboard'
+  id:
+    '__root__' | '/' | '/$role' | '/login' | '/$role/$page' | '/$role/dashboard'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  RoleRoute: typeof RoleRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +87,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$role': {
+      id: '/$role'
+      path: '/$role'
+      fullPath: '/$role'
+      preLoaderRoute: typeof RoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$role/$page': {
+      id: '/$role/$page'
+      path: '/$page'
+      fullPath: '/$role/$page'
+      preLoaderRoute: typeof RolePageRouteImport
+      parentRoute: typeof RoleRoute
+    }
+    '/$role/dashboard': {
+      id: '/$role/dashboard'
+      path: '/dashboard'
+      fullPath: '/$role/dashboard'
+      preLoaderRoute: typeof RoleDashboardRouteImport
+      parentRoute: typeof RoleRoute
+    }
   }
 }
 
+interface RoleRouteChildren {
+  RolePageRoute: typeof RolePageRoute
+  RoleDashboardRoute: typeof RoleDashboardRoute
+}
+
+const RoleRouteChildren: RoleRouteChildren = {
+  RolePageRoute: RolePageRoute,
+  RoleDashboardRoute: RoleDashboardRoute,
+}
+
+const RoleRouteWithChildren = RoleRoute._addFileChildren(RoleRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  RoleRoute: RoleRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

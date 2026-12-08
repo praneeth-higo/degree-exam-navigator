@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Phase 0 architecture
+
+- Keep portal types in `src/lib/portal-types.ts`, navigation in one typed `src/config/nav.ts`, and demo data in `src/mocks/`; separating these lets all portals share the same structure without server dependencies.
+- Map design variables through `src/styles.css` using Tailwind v4 and load external fonts through the root route head; legacy Tailwind config and HTML entry edits are not the framework's configuration points.
+- Phase 0 is presentation-only: do not add database tables or authentication; role visibility is a preview behavior, not an authorization boundary.
+- Use `/$role` for the shared portal layout, `/$role/dashboard` for dashboards and a validated `/$role/$page` leaf for configured future features; typed links preserve navigation while unknown roles and pages return not found.
+- Use the supported TanStack Start runtime and server functions for future server work rather than replacing the framework or adding Supabase Edge Functions; the deployed environment must remain compatible with the project's hosting.
+- Keep role dashboard wrappers under `src/features/<role>/components` and reusable dashboard sections under shared components; presentation stays modular and mock data remains separate.
