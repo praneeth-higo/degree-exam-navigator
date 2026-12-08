@@ -46,3 +46,13 @@ use the editor.
 - Reuse PasswordField for password inputs so local visibility controls preserve form registration and never submit the form.
 - Sign-in entries live in `src/features/auth/api/login-doors.ts`; the landing cards, `/login?role=` and the role-match check all read it so the entries cannot drift apart.
 - Accounts are created only by an admin through `createUser` and the `configure_created_account` RPC, with public signup disabled and no self-registration endpoint; every new account must change its temporary password at first sign-in.
+
+## Admin data (Phase 2)
+
+- Built admin screens are registered in `src/features/admin/pages.tsx` (component + query preload); the `$role/$page` route reads it so adding a screen never touches routing.
+- Admin reads and simple writes use the browser client under RLS; bulk imports go through admin-only `import_*` RPCs that re-validate and upsert, so the database stays the authority on every row.
+- CSV imports reuse `components/data/ImportWizard` with a Zod row schema and an RPC runner; add a new import by adding a schema, a template in `public/templates/` and an RPC, not a new wizard.
+- Simple add/edit dialogs reuse `components/data/RecordFormDialog` with a field list and a Zod schema; this keeps forms consistent and files small.
+- All uploads go through `features/admin/api/files.ts` (PDF-only, 10 MB, header check) and private buckets opened by one-minute signed URLs; no public file URLs.
+- Student login creation is a server function plus the service-role-only `link_student_login` RPC, replacing the Edge Function named in the brief because this stack does not use Edge Functions.
+

@@ -55,3 +55,8 @@ The four fixed-search-path SECURITY DEFINER role helpers are intentionally execu
 | SUPABASE_SERVICE_ROLE_KEY | Managed server secret | Privileged account creation and service-only RPC calls, loaded after authorization; never in frontend source |
 
 No external provider keys, Razorpay keys or manually supplied secrets are used in Phase 1. Generated scheduling helpers are unused. Session tokens and temporary passwords are never included in audit details, logs or source. The first administrator's temporary password is random and not disclosed; access is established through the password setup email.
+
+## Phase 2 access checks
+
+Automated in `src/test/phase2-security.integration.test.ts` with temporary fake accounts and records: anonymous reads denied on all seven Phase 2 tables; teachers and students cannot write master data or run imports; re-importing updates instead of duplicating; more than 1000 rows refused; a student sees only their own student record and teachers see none; students see only exams of their own programme and semester while teachers see all and cannot delete; only admins upload past papers, signed-in users get a signed link and anonymous callers do not. Table and file rules are described in `docs/data-model.md`.
+

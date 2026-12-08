@@ -53,3 +53,16 @@ Pending external verification: owner clicks the delivered recovery email after p
 
 - [x] Self-registration removed for students and employees (supersedes the college-email registration above); `/register` now leads to sign in.
 - [x] Admin creates student and employee accounts in Users with a temporary password; first sign-in forces a password change.
+
+## Phase 2: Master data, cycles and schedule, past papers (admin only)
+
+- [x] Tables with access rules: programmes, subjects, students, exam cycles, assessments, exams, past papers; two private PDF stores.
+- [x] Reusable import wizard (template, preview with row errors, confirm, summary) and admin-only import procedures for subjects, students and schedule; re-import updates instead of duplicating; 1000-row limit; audit entry per import.
+- [x] Master data screen (Programs, Subjects, Students tabs) with search, add/edit forms, imports and "Create logins".
+- [x] Cycles & schedule screen at `/admin/cycles`: cycles with status, assessments, schedule import, official PDF upload and link, schedule table with edit and delete.
+- [x] Past papers screen: single upload, bulk upload matched by file name with unmatched items listed, subject and year filters, open by signed link.
+- [x] `docs/data-model.md`, unit tests for the import and file rules, live access tests, browser check of all three screens.
+
+Substitution: "Create logins" is a protected server function, not an Edge Function (same behaviour; this stack has no Edge Functions).
+Not built (not in this phase): student and teacher screens, deleting cycles, assessments, subjects, students or past papers, deactivating a student from the screen.
+
