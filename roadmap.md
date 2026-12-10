@@ -66,3 +66,11 @@ Pending external verification: owner clicks the delivered recovery email after p
 Substitution: "Create logins" is a protected server function, not an Edge Function (same behaviour; this stack has no Edge Functions).
 Not built (not in this phase): student and teacher screens, deleting cycles, assessments, subjects, students or past papers, deactivating a student from the screen.
 
+
+## Phase 2.1: Link existing logins
+
+- [x] "Create logins" links a student to an existing student account with the same email (case ignored) without creating a user or changing the password; teacher and admin emails are skipped; otherwise a login is created as before.
+- [x] Per-student result list (created, linked, skipped with reason); links are written to the audit log; admin check and 200 cap kept.
+- [x] Students table shows "Has login" for students with a login.
+
+Substitution: the change is in the protected server function and a database routine, not an Edge Function (this stack has none).

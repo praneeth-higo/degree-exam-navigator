@@ -391,6 +391,10 @@ export type Database = {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_student: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_teacher: { Args: Record<PropertyKey, never>; Returns: boolean }
+      link_existing_student_login: {
+        Args: { _actor_id: string; _student_id: string }
+        Returns: string
+      }
       link_student_login: {
         Args: { _actor_id: string; _student_id: string; _user_id: string }
         Returns: undefined

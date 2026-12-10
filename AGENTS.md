@@ -55,4 +55,5 @@ use the editor.
 - Simple add/edit dialogs reuse `components/data/RecordFormDialog` with a field list and a Zod schema; this keeps forms consistent and files small.
 - All uploads go through `features/admin/api/files.ts` (PDF-only, 10 MB, header check) and private buckets opened by one-minute signed URLs; no public file URLs.
 - Student login creation is a server function plus the service-role-only `link_student_login` RPC, replacing the Edge Function named in the brief because this stack does not use Edge Functions.
+- Per-student login provisioning lives in `features/admin/api/student-logins.server.ts` and asks the service-role-only `link_existing_student_login` RPC before creating a user; the database decides whether an existing account may be linked, so roles are never judged in app code.
 

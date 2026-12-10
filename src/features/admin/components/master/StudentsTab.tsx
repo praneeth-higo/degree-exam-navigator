@@ -38,7 +38,7 @@ export function StudentsTab() {
     { key: 'email', label: 'Email', value: row => row.email },
     { key: 'program', label: 'Programme', value: row => programCode(row.program_id) },
     { key: 'semester', label: 'Semester', numeric: true, value: row => row.semester },
-    { key: 'login', label: 'Login', value: row => row.user_id ? 'Created' : 'None', render: row => <StatusBadge tone={row.user_id ? 'success' : 'pending'}>{row.user_id ? 'Created' : 'No login'}</StatusBadge> },
+    { key: 'login', label: 'Login', value: row => row.user_id ? 'Has login' : 'No login', render: row => <StatusBadge tone={row.user_id ? 'success' : 'pending'}>{row.user_id ? 'Has login' : 'No login'}</StatusBadge> },
     { key: 'actions', label: 'Actions', value: () => '', render: row => <Button variant="ghost" size="icon" title="Edit student" aria-label={`Edit ${row.roll_no}`} onClick={() => setEditing(row)}><PencilSimple weight="fill" /></Button> },
   ];
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['students'] });

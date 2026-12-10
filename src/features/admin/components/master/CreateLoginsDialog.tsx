@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { PasswordField } from '@/components/ui/PasswordField';
 import { studentLoginsSchema } from '../../api/master-schema';
 import { createStudentLogins } from '../../api/student-logins.functions';
+import { LoginResults } from './LoginResults';
 
 export function CreateLoginsDialog({ open, onOpenChange, pending }: { open: boolean; onOpenChange: (open: boolean) => void; pending: number }) {
   const queryClient = useQueryClient();
@@ -21,12 +22,11 @@ export function CreateLoginsDialog({ open, onOpenChange, pending }: { open: bool
     setInvalid(''); mutation.mutate({ data: parsed.data });
   }
   const outcome = mutation.data;
-  const failed = outcome?.results.filter(result => !result.ok) ?? [];
   return <Dialog open={open} onOpenChange={close}><DialogContent>
     <DialogTitle>Create student logins</DialogTitle>
-    <DialogDescription>Creates a sign-in for every active student who has none, using their email and one temporary password. Each student must set their own password at first sign-in.</DialogDescription>
+    <DialogDescription>Gives every active student without a login one. A new login uses their email and this temporary password, which they must change at first sign-in. If a student account already exists for the email, it is linked and its password stays the same.</DialogDescription>
     {!outcome && <form onSubmit={submit}>
-      <p className="text-xs text-muted-foreground">{pending} {pending === 1 ? 'student has' : 'students have'} no login yet. Up to 200 are created per run.</p>
+      <p className="text-xs text-muted-foreground">{pending} {pending === 1 ? 'student has' : 'students have'} no login yet. Up to 200 are handled per run.</p>
       <PasswordField label="Temporary password" id="logins-password" name="password" autoComplete="new-password" />
       {invalid && <p className="-mt-3 text-xs text-danger">{invalid}</p>}
       {mutation.error && <p role="alert" className="my-4 text-sm text-danger">{mutation.error.message}</p>}
@@ -34,15 +34,7 @@ export function CreateLoginsDialog({ open, onOpenChange, pending }: { open: bool
         <Button type="submit" disabled={mutation.isPending || pending === 0}>{mutation.isPending ? 'Creating…' : 'Create logins'}</Button></div>
     </form>}
     {outcome && <>
-      <dl className="summary-grid" aria-label="Login creation summary">
-        <div><dt>Created</dt><dd>{outcome.results.length - failed.length}</dd></div>
-        <div><dt>Failed</dt><dd>{failed.length}</dd></div>
-        <div><dt>Still without login</dt><dd>{outcome.remaining}</dd></div>
-      </dl>
-      {failed.length > 0 && <ul className="max-h-56 overflow-y-auto rounded-lg border p-3 text-xs leading-6">
-        {failed.map(result => <li key={result.roll_no}><span className="font-medium">{result.roll_no}:</span> {result.message}</li>)}
-      </ul>}
-      {outcome.remaining > failed.length && <p className="text-xs text-muted-foreground">More students are waiting. Run this again to create the next 200.</p>}
+      <LoginResults outcome={outcome} />
       <div className="flex justify-end"><Button onClick={() => close(false)}>Done</Button></div>
     </>}
   </DialogContent></Dialog>;
