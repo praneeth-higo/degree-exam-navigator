@@ -102,7 +102,39 @@ describe.skipIf(!url || !secret || !key)('Live Phase 2 data security and imports
     expect((await users.teacher.api.from('question_papers').select('id').eq('file_path', path)).data).toEqual([]);
     expect((await users.teacher.api.storage.from('question-papers').createSignedUrl(path, 60)).data?.signedUrl).toBeFalsy();
     await service.from('profiles').update({ must_change_password: false }).eq('id', users.teacher.id);
+    expect((await users.teacher.api.storage.from('question-papers').createSignedUrl(path, 60)).data?.signedUrl).toBeTruthy();
+    await service.from('profiles').update({ is_active: false }).eq('id', users.teacher.id);
+    try {
+      expect((await users.teacher.api.storage.from('question-papers').createSignedUrl(path, 60)).data?.signedUrl).toBeFalsy();
+    } finally {
+      await service.from('profiles').update({ is_active: true }).eq('id', users.teacher.id);
+    }
     await service.from('question_papers').delete().eq('file_path', path);
+  }, 30000);
+  it('opens schedule PDFs only for active callers with access to the linked assessment', async () => {
+    const path = `${assessmentId}/${crypto.randomUUID()}.pdf`;
+    const file = new TextEncoder().encode('%PDF-1.4 schedule test');
+    expect((await users.admin.api.storage.from('schedule-pdfs').upload(path, file, { contentType: 'application/pdf' })).error).toBeNull();
+    try {
+      expect((await users.admin.api.storage.from('schedule-pdfs').createSignedUrl(path, 60)).data?.signedUrl).toBeTruthy();
+      expect((await users.student.api.storage.from('schedule-pdfs').createSignedUrl(path, 60)).data?.signedUrl).toBeFalsy();
+      expect((await users.admin.api.from('assessments').update({ schedule_pdf_path: path }).eq('id', assessmentId)).error).toBeNull();
+      expect((await users.student.api.storage.from('schedule-pdfs').createSignedUrl(path, 60)).data?.signedUrl).toBeFalsy();
+      expect((await users.admin.api.from('exam_cycles').update({ status: 'active' }).eq('id', cycleId)).error).toBeNull();
+      for (const role of ['teacher', 'student'] as const) {
+        expect((await users[role].api.storage.from('schedule-pdfs').createSignedUrl(path, 60)).data?.signedUrl).toBeTruthy();
+      }
+      expect((await anonymous.storage.from('schedule-pdfs').createSignedUrl(path, 60)).data?.signedUrl).toBeFalsy();
+      await service.from('profiles').update({ must_change_password: true }).eq('id', users.student.id);
+      expect((await users.student.api.storage.from('schedule-pdfs').createSignedUrl(path, 60)).data?.signedUrl).toBeFalsy();
+      await service.from('profiles').update({ must_change_password: false, is_active: false }).eq('id', users.student.id);
+      expect((await users.student.api.storage.from('schedule-pdfs').createSignedUrl(path, 60)).data?.signedUrl).toBeFalsy();
+    } finally {
+      await service.from('profiles').update({ must_change_password: false, is_active: true }).eq('id', users.student.id);
+      await service.from('exam_cycles').update({ status: 'draft' }).eq('id', cycleId);
+      await service.from('assessments').update({ schedule_pdf_path: null }).eq('id', assessmentId);
+      await service.storage.from('schedule-pdfs').remove([path]);
+    }
   }, 30000);
   it('hides draft cycles and their assessments from students and teachers', async () => {
     for (const role of ['teacher', 'student'] as const) {
