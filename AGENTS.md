@@ -66,5 +66,6 @@ use the editor.
 - `answer_scripts` rows are written only by the `register_script` RPC; client file matching (`script-match.ts`) is a preview, the RPC and storage policies are the authority.
 - Teacher code reads scripts through `list_my_scripts` / `my_assigned_exams` (roll numbers only) and never joins `students`: teachers must not see names or emails.
 - Open private files through `src/lib/signed-file.ts`, which opens the tab before awaiting so it is not blocked as a pop-up.
+- Teacher import lives in `features/admin/api/teacher-import.server.ts`; the `check_teacher_import_row` and `assign_imported_teacher` RPCs decide codes, roles and assignments, so app code never judges them. Wizard extras go through its `fields`/`ready`/`counts` props, not a new wizard.
 - `/dev/security-check` and `src/features/dev/` are dev-only (`TODO remove before launch`); the route is not-found outside the dev server.
 

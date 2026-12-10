@@ -71,6 +71,13 @@
       "when": 1796891986277,
       "tag": "0009_restrict_phase3_table_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796894381678,
+      "tag": "0010_teacher_import_routines",
+      "breakpoints": true
     }
   ]
 }

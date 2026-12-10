@@ -5,7 +5,8 @@ export const importSummarySchema = z.object({
   updated: z.number().int().nonnegative(),
   rejected: z.array(z.object({ row: z.number().int(), reason: z.string() })),
 });
-export type ImportSummary = z.infer<typeof importSummarySchema>;
+/** `counts` replaces the Added/Updated cards; `notes` lists what happened to rows that were not rejected. */
+export type ImportSummary = z.infer<typeof importSummarySchema> & { counts?: { label: string; value: number }[]; notes?: { row: number; text: string }[] };
 export interface CheckedRow { line: number; values: Record<string, string>; error: string | null }
 
 /** Validates each CSV row; `line` is the row's line number in the file (header is line 1). */

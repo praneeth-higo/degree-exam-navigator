@@ -458,6 +458,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      assign_imported_teacher: {
+        Args: {
+          _actor_id: string
+          _full_name: string
+          _subject_codes: string[]
+          _teacher_id: string
+        }
+        Returns: number
+      }
+      check_teacher_import_row: {
+        Args: { _actor_id: string; _email: string; _subject_codes: string[] }
+        Returns: Json
+      }
       complete_password_change: {
         Args: { _user_id: string }
         Returns: undefined

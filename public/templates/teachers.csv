@@ -1,0 +1,5 @@
+full_name,email,subject_codes
+Teacher CSE1,teacher.cse1@college.in,CSE1011
+Teacher CSE2,teacher.cse2@college.in,CSE1012
+Teacher CSE3,teacher.cse3@college.in,CSE2012
+Teacher ECE1,teacher.ece1@college.in,ECE1011;ECE1012

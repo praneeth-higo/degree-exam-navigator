@@ -94,3 +94,12 @@ Not in this phase: marks entry, publishing, revaluation, deleting scripts.
 - [x] Checked all five screens in the running app against the database totals.
 
 No database changes. Tables still show at most 200 rows at a time (no page buttons were asked for).
+
+## Phase 3.1: Import teachers with subject assignments
+
+- [x] "Import teachers" in Users & roles, reusing the import wizard, with a required temporary password (10+ characters, never read from the file) and `public/templates/teachers.csv` (the owner's four sample rows).
+- [x] Server re-checks every row (100 max): new email creates a teacher who must change the password; an existing teacher is kept (name filled only if empty); a non-teacher email or any unknown subject code rejects the whole row. Assignments are only added, never removed or duplicated.
+- [x] Per-row results and counts (accounts created, existing teachers matched, assignments added, rows rejected); audit entry per import, per created account and per added assignment.
+- [x] Evaluator assignment shows the new assignments right after the import. Checked in the running app with a throwaway teacher (removed) and by live tests.
+
+Substitution: a protected server function plus two service-role-only database routines, not an Edge Function (this stack has none).

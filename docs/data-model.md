@@ -95,3 +95,12 @@ Nobody, including admins, can insert, update or delete `answer_scripts` rows dir
 - `/admin/scripts`: pick cycle, assessment and subject; drop up to 100 PDFs; each file is matched to a student by name before upload and recorded with `register_script` after it; coverage with a CSV of missing scripts; table of uploaded scripts with student names (admins only).
 - `/teacher/scripts`: temporary list by roll number with Open; Phase 4 replaces it with a viewer and marks panel.
 - `/dev/security-check`: development-only self-check, to be removed before launch.
+
+## Teacher import (Phase 3.1)
+
+No new tables. `importTeachers` (server function, admin session verified first) handles up to 100 rows of `full_name, email, subject_codes` (codes separated by `;`) and one temporary password typed in the dialog.
+
+- `check_teacher_import_row(_actor_id, _email, _subject_codes)` — service role only; requires an active admin; returns `unknown_codes` (with the codes), `not_found`, `non_teacher` or `teacher` (with the user id).
+- `assign_imported_teacher(_actor_id, _teacher_id, _full_name, _subject_codes)` — service role only; teacher accounts only; fills an empty name; inserts missing `teacher_subjects` rows (`ON CONFLICT DO NOTHING`) and returns how many were added. Never deletes.
+- New accounts go through `configure_created_account` (role `teacher`, `must_change_password = true`, `user_created` audit entry).
+- Audit: `teachers_imported` once per import (counts in `details`), `evaluator_assigned` per added assignment with the importing admin as actor.

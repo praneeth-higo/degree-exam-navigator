@@ -4,7 +4,7 @@ export const codeField = (label: string) => z.string().trim().toUpperCase().rege
 export const nameField = (label: string, max = 120) => z.string().trim().min(1, `${label} is required.`).max(max, `${label} is too long.`);
 export const semesterField = z.coerce.number({ error: 'Semester must be a number from 1 to 12.' }).int('Semester must be a number from 1 to 12.').min(1, 'Semester must be a number from 1 to 12.').max(12, 'Semester must be a number from 1 to 12.');
 const rollField = z.string().trim().toUpperCase().regex(/^[A-Z0-9][A-Z0-9/_-]{0,29}$/, 'Roll number needs 1–30 letters, numbers, /, - or _.');
-const emailField = z.string().trim().toLowerCase().max(254, 'Email is too long.').regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/, 'Enter a valid email address.');
+export const emailField = z.string().trim().toLowerCase().max(254, 'Email is too long.').regex(/^[^@\s]+@[^@\s]+\.[^@\s]+$/, 'Enter a valid email address.');
 const programId = z.uuid('Choose a programme.');
 
 export const programSchema = z.object({ code: codeField('Programme code'), name: nameField('Programme name') });

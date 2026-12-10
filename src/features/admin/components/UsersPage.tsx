@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery, useSuspenseQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
-import { Plus, UserCheck, UserMinus } from '@phosphor-icons/react';
+import { Plus, UploadSimple, UserCheck, UserMinus } from '@phosphor-icons/react';
 import { CappedTable } from '@/components/data/CappedTable';
 import type { TableColumn } from '@/components/data/DataTable';
 import { SummaryStrip } from '@/components/data/SummaryStrip';
@@ -17,11 +17,12 @@ import { userCountsOptions } from '../api/counts';
 import { usersOptions } from '../api/users-options';
 import { setUserStatus } from '../api/users.functions';
 import { AddUserForm } from './AddUserForm';
+import { TeacherImport } from './TeacherImport';
 export function UsersPage() {
   const { data: users } = useSuspenseQuery(usersOptions());
   const counts = useQuery(userCountsOptions());
   const { user } = useAuth(); const queryClient = useQueryClient();
-  const [search, setSearch] = useState(''); const [role, setRole] = useState('all'); const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState(''); const [role, setRole] = useState('all'); const [open, setOpen] = useState(false); const [importing, setImporting] = useState(false);
   const mutation = useMutation({ mutationFn: useServerFn(setUserStatus), onSuccess: () => queryClient.invalidateQueries({ queryKey: ['admin-users'] }) });
   const filtered = users.filter(account => (role === 'all' || account.role === role) && `${account.full_name ?? ''} ${account.email}`.toLowerCase().includes(search.toLowerCase()));
   const columns: TableColumn<Profile>[] = [
@@ -36,8 +37,9 @@ export function UsersPage() {
       { label: 'Teacher', value: counts.data?.teacher }, { label: 'Student', value: counts.data?.student }, { label: 'Inactive', value: counts.data?.inactive }]} />
     <div className="mb-6 flex flex-wrap items-center gap-3"><Input className="w-full max-w-sm" value={search} onChange={event => setSearch(event.target.value)} aria-label="Search accounts" placeholder="Search name or email" />
       <Select value={role} onValueChange={setRole}><SelectTrigger className="w-40" aria-label="Filter by role"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">All roles</SelectItem><SelectItem value="student">Student</SelectItem><SelectItem value="teacher">Teacher</SelectItem><SelectItem value="admin">Admin</SelectItem></SelectContent></Select>
-      <Button className="ml-auto" onClick={() => setOpen(true)}><Plus weight="fill" />Add user</Button></div>
+      <div className="ml-auto flex flex-wrap gap-2"><Button variant="outline" onClick={() => setImporting(true)}><UploadSimple weight="fill" />Import teachers</Button>
+        <Button onClick={() => setOpen(true)}><Plus weight="fill" />Add user</Button></div></div>
     {mutation.error && <p role="alert" className="mb-4 text-sm text-danger">{mutation.error.message}</p>}
-    <CappedTable rows={filtered} columns={columns} rowKey={row => row.id} total={counts.data?.total} /><AddUserForm open={open} onOpenChange={setOpen} />
+    <CappedTable rows={filtered} columns={columns} rowKey={row => row.id} total={counts.data?.total} /><AddUserForm open={open} onOpenChange={setOpen} /><TeacherImport open={importing} onOpenChange={setImporting} />
   </>;
 }
