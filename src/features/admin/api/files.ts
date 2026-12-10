@@ -1,7 +1,9 @@
 import { supabase } from '@/integrations/supabase/client';
+import { openSignedFile } from '@/lib/signed-file';
 
 export const maxPdfBytes = 10 * 1024 * 1024;
 export type FileBucket = 'schedule-pdfs' | 'question-papers';
+export const pdfHeaderBytes = 5;
 const pdfHeader = [0x25, 0x50, 0x44, 0x46, 0x2d]; // "%PDF-"
 
 /** Returns a friendly reason the file cannot be uploaded, or null when it is an acceptable PDF. */
@@ -26,9 +28,4 @@ export async function uploadPdf(bucket: FileBucket, folder: string, file: File) 
 }
 export async function removeStoredFile(bucket: FileBucket, path: string) { await supabase.storage.from(bucket).remove([path]); }
 /** Opens a private file through a link that expires after one minute. */
-export async function openStoredFile(bucket: FileBucket, path: string) {
-  const tab = window.open('', '_blank');
-  const { data, error } = await supabase.storage.from(bucket).createSignedUrl(path, 60);
-  if (error || !data?.signedUrl) { tab?.close(); throw new Error('Could not open the file. Please try again.'); }
-  if (tab) tab.location.href = data.signedUrl; else window.location.assign(data.signedUrl);
-}
+export const openStoredFile = (bucket: FileBucket, path: string) => openSignedFile(bucket, path, 60);

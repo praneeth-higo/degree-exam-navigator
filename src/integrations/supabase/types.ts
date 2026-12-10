@@ -14,6 +14,62 @@ export type Database = {
   }
   public: {
     Tables: {
+      answer_scripts: {
+        Row: {
+          exam_id: string
+          file_path: string
+          file_size: number | null
+          id: string
+          status: string
+          student_id: string
+          uploaded_at: string
+          uploaded_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          exam_id: string
+          file_path: string
+          file_size?: number | null
+          id?: string
+          status?: string
+          student_id: string
+          uploaded_at?: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          exam_id?: string
+          file_path?: string
+          file_size?: number | null
+          id?: string
+          status?: string
+          student_id?: string
+          uploaded_at?: string
+          uploaded_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "answer_scripts_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "answer_scripts_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "answer_scripts_uploaded_by_fkey"
+            columns: ["uploaded_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       assessments: {
         Row: {
           created_at: string
@@ -344,6 +400,43 @@ export type Database = {
           },
         ]
       }
+      teacher_subjects: {
+        Row: {
+          created_at: string
+          id: string
+          subject_id: string
+          teacher_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          subject_id: string
+          teacher_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          subject_id?: string
+          teacher_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "teacher_subjects_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "teacher_subjects_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           role: Database["public"]["Enums"]["app_role"]
@@ -399,6 +492,15 @@ export type Database = {
         Args: { _actor_id: string; _student_id: string; _user_id: string }
         Returns: undefined
       }
+      list_my_scripts: {
+        Args: { _exam_id: string }
+        Returns: {
+          roll_no: string
+          script_id: string
+          status: string
+          uploaded_at: string
+        }[]
+      }
       log_action: {
         Args: {
           _action: string
@@ -408,6 +510,28 @@ export type Database = {
           _entity_id: string
         }
         Returns: undefined
+      }
+      my_assigned_exams: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          assessment_id: string
+          assessment_name: string
+          exam_date: string
+          exam_id: string
+          scripts_uploaded: number
+          students_expected: number
+          subject_code: string
+          subject_name: string
+        }[]
+      }
+      register_script: {
+        Args: {
+          _exam_id: string
+          _file_path: string
+          _file_size: number
+          _roll_no: string
+        }
+        Returns: string
       }
       set_account_status: {
         Args: { _active: boolean; _actor_id: string; _user_id: string }

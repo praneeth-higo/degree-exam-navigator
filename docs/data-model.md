@@ -55,3 +55,43 @@ Each procedure refuses callers who are not admins, accepts at most 1000 rows, re
 ### Student logins
 
 "Create logins" (Master data → Students) runs on the server after confirming the caller is an admin. For up to 200 active students without a login it first looks for an existing account with the same email, ignoring case (`link_existing_student_login`). A student account is linked as it is, with no new user and no password change, and logged as `student_login_linked`. A teacher or admin account is skipped ("Email belongs to a non-student account"). When no account exists it creates a confirmed account with the admin's temporary password, sets the role to student, requires a password change at first sign-in, links it and logs `student_login_created`. The screen lists one result per student: created, linked, or skipped with the reason. The privileged key is used only on the server.
+
+## Phase 3: evaluator assignment and answer scripts
+
+| Table | Columns | Rules in the database |
+| --- | --- | --- |
+| `teacher_subjects` | `teacher_id` (account), `subject_id`, `created_at` | one row per teacher and subject; the account must hold the teacher role; every add and remove writes an audit-log entry (`evaluator_assigned`, `evaluator_removed`) |
+| `answer_scripts` | `exam_id`, `student_id`, `file_path` (unique), `file_size`, `status`, `uploaded_by`, `uploaded_at` | one script per exam and student; status is `uploaded` (default), `in_evaluation`, `submitted` or `published`; size 1 byte to 15 MB; an exam or student with scripts cannot be deleted |
+
+### Who can do what
+
+| Table | Admin | Teacher | Student | Not signed in |
+| --- | --- | --- | --- | --- |
+| `teacher_subjects` | read, add, remove | only their own rows | nothing | nothing |
+| `answer_scripts` | read all; writes only through `register_script` | read only scripts whose exam subject is assigned to them | nothing | nothing |
+
+Nobody, including admins, can insert, update or delete `answer_scripts` rows directly, and there is no delete in the MVP. Teachers still have no access to the `students` table.
+
+### Files
+
+`answer-scripts` is a private store, PDF only, 15 MB per file. Path: `{exam_id}/{ROLLNO}_{SUBJECTCODE}.pdf` (capital letters).
+
+- Admins upload and open any script.
+- A file can be overwritten only while its script is still `uploaded`; a file can be removed only when no script row points to it (used to clean up an upload that could not be recorded).
+- A teacher can open a file only if an `answer_scripts` row has that path and its exam subject is assigned to that teacher.
+- Students and people who are not signed in cannot open, list or upload anything. There are no public links; signed links expire after 5 minutes.
+
+### Procedures
+
+| Procedure | Who | What it does |
+| --- | --- | --- |
+| `register_script(exam, roll no, file path, file size)` | admin only | checks the exam exists, the student exists, is active and is in the subject's programme and semester, the path is exactly `{exam_id}/{ROLLNO}_{SUBJECTCODE}.pdf`, the size is allowed and the file is in the store; adds the script or, while status is `uploaded`, replaces it; writes `script_registered` or `script_replaced` to the audit log |
+| `list_my_scripts(exam)` | teacher only, assigned subjects only | returns script id, roll number, status and upload time; never the student's name or email |
+| `my_assigned_exams()` | teacher only | returns assessment name, subject code and name, exam date, scripts uploaded and students expected, for cycles that are not draft |
+
+### Screens
+
+- `/admin/assignments`: subjects with their teachers; add from active teachers, remove, warning for subjects without a teacher.
+- `/admin/scripts`: pick cycle, assessment and subject; drop up to 100 PDFs; each file is matched to a student by name before upload and recorded with `register_script` after it; coverage with a CSV of missing scripts; table of uploaded scripts with student names (admins only).
+- `/teacher/scripts`: temporary list by roll number with Open; Phase 4 replaces it with a viewer and marks panel.
+- `/dev/security-check`: development-only self-check, to be removed before launch.

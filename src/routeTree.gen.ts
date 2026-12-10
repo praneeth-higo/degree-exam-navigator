@@ -20,6 +20,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedRoleRouteImport } from './routes/_authenticated/$role'
 import { Route as AuthenticatedRolePageRouteImport } from './routes/_authenticated/$role.$page'
 import { Route as AuthenticatedRoleDashboardRouteImport } from './routes/_authenticated/$role.dashboard'
+import { Route as AuthenticatedDevSecurityCheckRouteImport } from './routes/_authenticated/dev.security-check'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -76,6 +77,12 @@ const AuthenticatedRoleDashboardRoute =
     path: '/dashboard',
     getParentRoute: () => AuthenticatedRoleRoute,
   } as any)
+const AuthenticatedDevSecurityCheckRoute =
+  AuthenticatedDevSecurityCheckRouteImport.update({
+    id: '/dev/security-check',
+    path: '/dev/security-check',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -88,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/$role': typeof AuthenticatedRoleRouteWithChildren
   '/$role/$page': typeof AuthenticatedRolePageRoute
   '/$role/dashboard': typeof AuthenticatedRoleDashboardRoute
+  '/dev/security-check': typeof AuthenticatedDevSecurityCheckRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -100,6 +108,7 @@ export interface FileRoutesByTo {
   '/$role': typeof AuthenticatedRoleRouteWithChildren
   '/$role/$page': typeof AuthenticatedRolePageRoute
   '/$role/dashboard': typeof AuthenticatedRoleDashboardRoute
+  '/dev/security-check': typeof AuthenticatedDevSecurityCheckRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -114,6 +123,7 @@ export interface FileRoutesById {
   '/_authenticated/$role': typeof AuthenticatedRoleRouteWithChildren
   '/_authenticated/$role/$page': typeof AuthenticatedRolePageRoute
   '/_authenticated/$role/dashboard': typeof AuthenticatedRoleDashboardRoute
+  '/_authenticated/dev/security-check': typeof AuthenticatedDevSecurityCheckRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/$role'
     | '/$role/$page'
     | '/$role/dashboard'
+    | '/dev/security-check'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/$role'
     | '/$role/$page'
     | '/$role/dashboard'
+    | '/dev/security-check'
   id:
     | '__root__'
     | '/'
@@ -153,6 +165,7 @@ export interface FileRouteTypes {
     | '/_authenticated/$role'
     | '/_authenticated/$role/$page'
     | '/_authenticated/$role/dashboard'
+    | '/_authenticated/dev/security-check'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -245,6 +258,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRoleDashboardRouteImport
       parentRoute: typeof AuthenticatedRoleRoute
     }
+    '/_authenticated/dev/security-check': {
+      id: '/_authenticated/dev/security-check'
+      path: '/dev/security-check'
+      fullPath: '/dev/security-check'
+      preLoaderRoute: typeof AuthenticatedDevSecurityCheckRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -263,10 +283,12 @@ const AuthenticatedRoleRouteWithChildren =
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedRoleRoute: typeof AuthenticatedRoleRouteWithChildren
+  AuthenticatedDevSecurityCheckRoute: typeof AuthenticatedDevSecurityCheckRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedRoleRoute: AuthenticatedRoleRouteWithChildren,
+  AuthenticatedDevSecurityCheckRoute: AuthenticatedDevSecurityCheckRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

@@ -57,3 +57,11 @@ use the editor.
 - Student login creation is a server function plus the service-role-only `link_student_login` RPC, replacing the Edge Function named in the brief because this stack does not use Edge Functions.
 - Per-student login provisioning lives in `features/admin/api/student-logins.server.ts` and asks the service-role-only `link_existing_student_login` RPC before creating a user; the database decides whether an existing account may be linked, so roles are never judged in app code.
 
+## Evaluation (Phase 3)
+
+- Built teacher screens register in `src/features/teacher/pages.tsx` like the admin registry; the `$role/$page` route reads both.
+- `answer_scripts` rows are written only by the `register_script` RPC; client file matching (`script-match.ts`) is a preview, the RPC and storage policies are the authority.
+- Teacher code reads scripts through `list_my_scripts` / `my_assigned_exams` (roll numbers only) and never joins `students`: teachers must not see names or emails.
+- Open private files through `src/lib/signed-file.ts`, which opens the tab before awaiting so it is not blocked as a pop-up.
+- `/dev/security-check` and `src/features/dev/` are dev-only (`TODO remove before launch`); the route is not-found outside the dev server.
+

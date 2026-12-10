@@ -60,3 +60,19 @@ No external provider keys, Razorpay keys or manually supplied secrets are used i
 
 Automated in `src/test/phase2-security.integration.test.ts` with temporary fake accounts and records: anonymous reads denied on all seven Phase 2 tables; teachers and students cannot write master data or run imports; re-importing updates instead of duplicating; more than 1000 rows refused; a student sees only their own student record and teachers see none; students see only exams of their own programme and semester while teachers see all and cannot delete; only admins upload past papers; a past-paper file opens by signed link only once it is linked to a past-paper record, and never for anonymous callers or accounts that still hold a temporary password; draft cycles and their assessments are hidden from teachers and students until the cycle is active. Table and file rules are described in `docs/data-model.md`.
 
+
+## Phase 3 access checks
+
+Automated in `src/test/phase3-security.integration.test.ts` with temporary fake accounts, records and files:
+
+- Only an admin can assign evaluators; only teacher accounts can be assigned; a duplicate is refused; a teacher sees only their own assignments and cannot remove one; students see none; anonymous callers are refused; each add and remove is in the audit log with the admin as actor.
+- Only an admin can upload a script file or call `register_script`. The routine refuses a file that is not in the store, an unknown roll number, a student outside the subject's programme and semester, and a path that does not match the roll number and subject code. A second registration replaces the first; both are in the audit log. Admins cannot insert or delete script rows directly, and cannot remove a recorded file.
+- Once a script is `in_evaluation`, overwriting the file and re-registering are both refused.
+- A teacher reads only script rows and files of assigned subjects; another teacher, a student and an anonymous caller get no rows and no signed link; a teacher cannot overwrite a file; a deactivated teacher gets no link.
+- `list_my_scripts` returns exactly `script_id`, `roll_no`, `status`, `uploaded_at`, refuses unassigned exams and non-teachers. `my_assigned_exams` returns only assigned exams with counts and refuses students and anonymous callers. Teachers still read no `students` rows.
+
+Unit tests in `src/features/admin/api/script-match.test.ts` cover the file statuses shown before upload (ready, student not found, wrong subject, not in the programme and semester, already uploaded, not a PDF, over 15 MB, duplicate in the batch).
+
+### Manual self-check (development preview only)
+
+Open `/dev/security-check` while signed in. It shows your role and prints PASS or FAIL for the fixed checks of that role. Paste a stored script path (`{exam_id}/{ROLLNO}_{SUBJECTCODE}.pdf`) to include the signed-link check: a student pastes any path, a teacher pastes a path from a subject not assigned to them, an admin pastes any path. The page is marked `TODO remove before launch` and answers "not found" in a published build.

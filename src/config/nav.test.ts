@@ -8,11 +8,11 @@ describe("Phase 0 portal navigation", () => {
   });
   it("provides the requested teacher menu", () => {
     expect(getNav("teacher").map((entry) => entry.label)).toEqual(["Dashboard", "Evaluation", "Lab", "Exams"]);
-    expect(getPages("teacher").map((entry) => entry.label)).toEqual(["Dashboard", "Marks entry", "Revaluation requests", "Lab", "Schedule & duties", "Question bank", "Past papers"]);
+    expect(getPages("teacher").map((entry) => entry.label)).toEqual(["Dashboard", "Scripts", "Revaluation requests", "Lab", "Schedule & duties", "Question bank", "Past papers"]);
   });
   it("provides the requested admin menu", () => {
     expect(getNav("admin").map((entry) => entry.label)).toEqual(["Dashboard", "Setup", "Exams", "Registrations", "Results"]);
-    expect(getPages("admin").map((entry) => entry.label)).toEqual(["Dashboard", "Users & roles", "Master data", "Evaluator assignment", "Audit log", "Cycles & schedule", "Online exam setup", "Lab setup", "Past papers", "Registrations & payments", "Hall ticket release", "Marks & results", "Revaluation"]);
+    expect(getPages("admin").map((entry) => entry.label)).toEqual(["Dashboard", "Users & roles", "Master data", "Evaluator assignment", "Audit log", "Cycles & schedule", "Answer scripts", "Online exam setup", "Lab setup", "Past papers", "Registrations & payments", "Hall ticket release", "Marks & results", "Revaluation"]);
   });
   it("keeps notifications and profile out of the sidebar", () => {
     const paths = nav.flatMap((entry) => [entry.path, ...(entry.children?.map((child) => child.path) ?? [])]);

@@ -2,7 +2,7 @@ import {
   SquaresFour, ClipboardText, CalendarDots, Desktop, Flask, Wallet,
   Ticket, Receipt, ChartBar, ArrowsClockwise, Files, PencilSimple,
   UsersThree, Database, UserCheck, ClockCounterClockwise, CalendarCheck,
-  BookOpen, Gear, CheckCircle,
+  BookOpen, Gear, CheckCircle, FilePdf,
 } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
 import type { NavItem, PortalRole } from "@/lib/portal-types";
@@ -35,7 +35,7 @@ export const nav: readonly NavItem[] = [
   item("student", "S11", "Past papers", Files, "past-papers"),
   item("teacher", "T2", "Dashboard", SquaresFour, "dashboard"),
   group("teacher", "teacher-evaluation", "Evaluation", PencilSimple, [
-    item("teacher", "T3", "Marks entry", PencilSimple, "marks-entry"),
+    item("teacher", "T3", "Scripts", FilePdf, "scripts"),
     item("teacher", "T4", "Revaluation requests", ArrowsClockwise, "revaluation"),
   ]),
   item("teacher", "T5", "Lab", Flask, "lab"),
@@ -48,11 +48,12 @@ export const nav: readonly NavItem[] = [
   group("admin", "admin-setup", "Setup", Gear, [
     item("admin", "A1", "Users & roles", UsersThree, "users"),
     item("admin", "A2", "Master data", Database, "master-data"),
-    item("admin", "A4", "Evaluator assignment", UserCheck, "evaluators"),
+    item("admin", "A4", "Evaluator assignment", UserCheck, "assignments"),
     item("admin", "A13", "Audit log", ClockCounterClockwise, "audit-log"),
   ]),
   group("admin", "admin-exams", "Exams", ClipboardText, [
     item("admin", "A3", "Cycles & schedule", CalendarDots, "cycles"),
+    item("admin", "A3-scripts", "Answer scripts", FilePdf, "scripts"),
     item("admin", "A7", "Online exam setup", Desktop, "online-exam"),
     item("admin", "A8", "Lab setup", Flask, "lab"),
     item("admin", "A9", "Past papers", Files, "past-papers"),

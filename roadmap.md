@@ -74,3 +74,14 @@ Not built (not in this phase): student and teacher screens, deleting cycles, ass
 - [x] Students table shows "Has login" for students with a login.
 
 Substitution: the change is in the protected server function and a database routine, not an Edge Function (this stack has none).
+
+## Phase 3: Evaluator assignment, answer scripts, secure teacher access
+
+- [x] Tables, access rules, private `answer-scripts` store and the `register_script`, `list_my_scripts`, `my_assigned_exams` procedures.
+- [x] Admin: Evaluator assignment at `/admin/assignments` with audit-logged changes and a warning for subjects without a teacher.
+- [x] Admin: Answer scripts at `/admin/scripts` with matching, per-file progress, retry, coverage with CSV and the scripts table.
+- [x] Teacher: Scripts at `/teacher/scripts` (temporary; Phase 4 adds the viewer and marks panel).
+- [x] Menus updated; development-only `/dev/security-check`; docs updated.
+- [x] Checked in the running app with temporary accounts: assign and remove, match, upload, replace, coverage CSV, open, teacher list, teacher self-check.
+
+Not in this phase: marks entry, publishing, revaluation, deleting scripts.
