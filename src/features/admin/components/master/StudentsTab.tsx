@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { Key, PencilSimple, Plus, UploadSimple } from '@phosphor-icons/react';
 import { CappedTable } from '@/components/data/CappedTable';
 import type { TableColumn } from '@/components/data/DataTable';
 import { ImportWizard } from '@/components/data/ImportWizard';
 import { RecordFormDialog, type FieldDef } from '@/components/data/RecordFormDialog';
 import { StatusBadge } from '@/components/data/StatusBadge';
+import { SummaryStrip } from '@/components/data/SummaryStrip';
 import { TableToolbar } from '@/components/data/TableToolbar';
 import { Button } from '@/components/ui/button';
+import { studentCountsOptions } from '../../api/counts';
 import { importStudents, programsOptions, saveStudent, studentsOptions, type Student } from '../../api/master-data';
 import { studentCsvColumns, studentCsvSchema, studentSchema } from '../../api/master-schema';
 import { CreateLoginsDialog } from './CreateLoginsDialog';
@@ -15,6 +17,7 @@ import { CreateLoginsDialog } from './CreateLoginsDialog';
 export function StudentsTab() {
   const { data: programs } = useSuspenseQuery(programsOptions());
   const { data: students } = useSuspenseQuery(studentsOptions());
+  const counts = useQuery(studentCountsOptions(programs.map(program => program.id)));
   const queryClient = useQueryClient();
   const [search, setSearch] = useState('');
   const [editing, setEditing] = useState<Student | 'new' | null>(null);
@@ -38,17 +41,20 @@ export function StudentsTab() {
     { key: 'email', label: 'Email', value: row => row.email },
     { key: 'program', label: 'Programme', value: row => programCode(row.program_id) },
     { key: 'semester', label: 'Semester', numeric: true, value: row => row.semester },
-    { key: 'login', label: 'Login', value: row => row.user_id ? 'Has login' : 'No login', render: row => <StatusBadge tone={row.user_id ? 'success' : 'pending'}>{row.user_id ? 'Has login' : 'No login'}</StatusBadge> },
-    { key: 'actions', label: 'Actions', value: () => '', render: row => <Button variant="ghost" size="icon" title="Edit student" aria-label={`Edit ${row.roll_no}`} onClick={() => setEditing(row)}><PencilSimple weight="fill" /></Button> },
+    { key: 'login', label: 'Login', sortable: false, value: row => row.user_id ? 'Has login' : 'No login', render: row => <StatusBadge tone={row.user_id ? 'success' : 'pending'}>{row.user_id ? 'Has login' : 'No login'}</StatusBadge> },
+    { key: 'actions', label: 'Actions', sortable: false, value: () => '', render: row => <Button variant="ghost" size="icon" title="Edit student" aria-label={`Edit ${row.roll_no}`} onClick={() => setEditing(row)}><PencilSimple weight="fill" /></Button> },
   ];
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['students'] });
   return <>
+    <SummaryStrip label="Student totals" failed={counts.isError}
+      items={[{ label: 'Total', value: counts.data?.total }, { label: 'With login', value: counts.data?.withLogin }, { label: 'No login', value: counts.data?.noLogin }]}
+      group={{ label: 'Students by programme', items: programs.map(program => ({ label: program.code, value: counts.data?.byProgram[program.id] })) }} />
     <TableToolbar search={search} onSearch={setSearch} placeholder="Search roll number, name, email or programme">
       <Button variant="outline" onClick={() => setLogins(true)}><Key weight="fill" />Create logins</Button>
       <Button variant="outline" onClick={() => setImporting(true)}><UploadSimple weight="fill" />Import students</Button>
       <Button onClick={() => setEditing('new')}><Plus weight="fill" />Add student</Button>
     </TableToolbar>
-    <CappedTable rows={filtered} columns={columns} rowKey={row => row.id} />
+    <CappedTable rows={filtered} columns={columns} rowKey={row => row.id} total={counts.data?.total} />
     <RecordFormDialog open={editing !== null} onOpenChange={open => { if (!open) setEditing(null); }}
       title={current ? 'Edit student' : 'Add student'} description={current?.user_id ? 'The email is fixed because this student already has a login.' : 'Student records use fake data only in this demo.'}
       fields={fields} schema={studentSchema}

@@ -41,7 +41,7 @@ export function ScheduleTable({ assessment }: { assessment: Assessment }) {
     { key: 'time', label: 'Time', value: row => row.start_time, render: row => `${clock(row.start_time)}–${clock(row.end_time)}` },
     { key: 'venue', label: 'Venue', value: row => row.venue ?? '—' },
     { key: 'marks', label: 'Max marks', numeric: true, value: row => row.max_marks },
-    { key: 'actions', label: 'Actions', value: () => '', render: row => <span className="flex gap-1">
+    { key: 'actions', label: 'Actions', sortable: false, value: () => '', render: row => <span className="flex gap-1">
       <Button variant="ghost" size="icon" title="Edit exam" aria-label={`Edit ${subjectLabel(row.subject_id)}`} onClick={() => setEditing(row)}><PencilSimple weight="fill" /></Button>
       <Button variant="ghost" size="icon" title="Delete exam" aria-label={`Delete ${subjectLabel(row.subject_id)}`} onClick={() => setRemoving(row)}><Trash weight="fill" /></Button>
     </span> },
@@ -49,7 +49,7 @@ export function ScheduleTable({ assessment }: { assessment: Assessment }) {
   if (exams.error) return <p role="alert" className="mt-3 text-sm text-danger">{exams.error.message}</p>;
   return <>
     {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
-    <DataTable rows={exams.data ?? []} columns={columns} rowKey={row => row.id} />
+    <DataTable rows={exams.data ?? []} columns={columns} rowKey={row => row.id} numbered />
     <RecordFormDialog open={editing !== null} onOpenChange={open => { if (!open) setEditing(null); }}
       title="Edit exam" description={editing ? subjectLabel(editing.subject_id) : ''} fields={fields} schema={examSchema}
       defaults={{ exam_date: editing?.exam_date ?? '', start_time: editing ? clock(editing.start_time) : '', end_time: editing ? clock(editing.end_time) : '', venue: editing?.venue ?? '', max_marks: editing ? String(editing.max_marks) : '', type: editing?.type ?? 'theory' }}

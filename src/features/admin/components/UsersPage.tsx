@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { useSuspenseQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useSuspenseQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useServerFn } from '@tanstack/react-start';
 import { Plus, UserCheck, UserMinus } from '@phosphor-icons/react';
-import { DataTable, type TableColumn } from '@/components/data/DataTable';
+import { CappedTable } from '@/components/data/CappedTable';
+import type { TableColumn } from '@/components/data/DataTable';
+import { SummaryStrip } from '@/components/data/SummaryStrip';
 import { StatusBadge } from '@/components/data/StatusBadge';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Button } from '@/components/ui/button';
@@ -11,11 +13,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useAuth } from '@/features/auth/AuthProvider';
 import type { Profile } from '@/features/auth/types';
 import { roleLabels } from '@/config/nav';
+import { userCountsOptions } from '../api/counts';
 import { usersOptions } from '../api/users-options';
 import { setUserStatus } from '../api/users.functions';
 import { AddUserForm } from './AddUserForm';
 export function UsersPage() {
   const { data: users } = useSuspenseQuery(usersOptions());
+  const counts = useQuery(userCountsOptions());
   const { user } = useAuth(); const queryClient = useQueryClient();
   const [search, setSearch] = useState(''); const [role, setRole] = useState('all'); const [open, setOpen] = useState(false);
   const mutation = useMutation({ mutationFn: useServerFn(setUserStatus), onSuccess: () => queryClient.invalidateQueries({ queryKey: ['admin-users'] }) });
@@ -25,13 +29,15 @@ export function UsersPage() {
     { key: 'email', label: 'Email', value: row => row.email },
     { key: 'role', label: 'Role', value: row => roleLabels[row.role] },
     { key: 'status', label: 'Status', value: row => row.is_active ? 'Active' : 'Inactive', render: row => <StatusBadge tone={row.is_active ? 'success' : 'pending'}>{row.is_active ? 'Active' : 'Inactive'}</StatusBadge> },
-    { key: 'actions', label: 'Actions', value: () => '', render: row => <Button variant="ghost" size="icon" title={row.is_active ? 'Deactivate account' : 'Activate account'} aria-label={`${row.is_active ? 'Deactivate' : 'Activate'} ${row.email}`} disabled={mutation.isPending || row.id === user?.id} onClick={() => mutation.mutate({ data: { targetId: row.id, active: !row.is_active } })}>{row.is_active ? <UserMinus weight="fill" /> : <UserCheck weight="fill" />}</Button> },
+    { key: 'actions', label: 'Actions', sortable: false, value: () => '', render: row => <Button variant="ghost" size="icon" title={row.is_active ? 'Deactivate account' : 'Activate account'} aria-label={`${row.is_active ? 'Deactivate' : 'Activate'} ${row.email}`} disabled={mutation.isPending || row.id === user?.id} onClick={() => mutation.mutate({ data: { targetId: row.id, active: !row.is_active } })}>{row.is_active ? <UserMinus weight="fill" /> : <UserCheck weight="fill" />}</Button> },
   ];
   return <><PageHeader title="Users & roles" description="College accounts" />
+    <SummaryStrip label="Account totals" failed={counts.isError} items={[{ label: 'Total', value: counts.data?.total }, { label: 'Admin', value: counts.data?.admin },
+      { label: 'Teacher', value: counts.data?.teacher }, { label: 'Student', value: counts.data?.student }, { label: 'Inactive', value: counts.data?.inactive }]} />
     <div className="mb-6 flex flex-wrap items-center gap-3"><Input className="w-full max-w-sm" value={search} onChange={event => setSearch(event.target.value)} aria-label="Search accounts" placeholder="Search name or email" />
       <Select value={role} onValueChange={setRole}><SelectTrigger className="w-40" aria-label="Filter by role"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="all">All roles</SelectItem><SelectItem value="student">Student</SelectItem><SelectItem value="teacher">Teacher</SelectItem><SelectItem value="admin">Admin</SelectItem></SelectContent></Select>
       <Button className="ml-auto" onClick={() => setOpen(true)}><Plus weight="fill" />Add user</Button></div>
     {mutation.error && <p role="alert" className="mb-4 text-sm text-danger">{mutation.error.message}</p>}
-    <DataTable rows={filtered} columns={columns} rowKey={row => row.id} /><AddUserForm open={open} onOpenChange={setOpen} />
+    <CappedTable rows={filtered} columns={columns} rowKey={row => row.id} total={counts.data?.total} /><AddUserForm open={open} onOpenChange={setOpen} />
   </>;
 }

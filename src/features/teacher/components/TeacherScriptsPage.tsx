@@ -39,7 +39,7 @@ export function TeacherScriptsPage() {
     { key: 'assessment', label: 'Assessment', value: row => row.exam.assessment_name },
     { key: 'status', label: 'Status', value: row => labels[row.status] ?? row.status, render: row => <StatusBadge tone={tones[row.status] ?? 'pending'}>{labels[row.status] ?? row.status}</StatusBadge> },
     { key: 'uploaded', label: 'Uploaded at', value: row => row.uploaded_at, render: row => formatIst(row.uploaded_at) },
-    { key: 'open', label: 'File', value: () => '', render: row => <Button variant="outline" size="sm" aria-label={`Open script of ${row.roll_no} for ${row.exam.subject_code}`} onClick={() => void open(row)}><FilePdf weight="fill" />Open</Button> },
+    { key: 'open', label: 'File', sortable: false, value: () => '', render: row => <Button variant="outline" size="sm" aria-label={`Open script of ${row.roll_no} for ${row.exam.subject_code}`} onClick={() => void open(row)}><FilePdf weight="fill" />Open</Button> },
   ];
   if (exams.length === 0) return <>
     <PageHeader title="Scripts" description="Answer scripts of the subjects assigned to you." />
@@ -58,6 +58,6 @@ export function TeacherScriptsPage() {
     </ul>
     {(error || failed) && <p role="alert" className="mt-4 text-sm text-danger">{error || failed?.message}</p>}
     <p className="mt-4 text-xs text-muted-foreground">Open uses a private link that expires after 5 minutes.</p>
-    <CappedTable rows={rows} columns={columns} rowKey={row => row.script_id} />
+    <CappedTable rows={rows} columns={columns} rowKey={row => row.script_id} numbered={false} />
   </>;
 }

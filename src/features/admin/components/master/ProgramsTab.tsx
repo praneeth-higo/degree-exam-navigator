@@ -19,12 +19,12 @@ export function ProgramsTab() {
   const columns: TableColumn<Program>[] = [
     { key: 'code', label: 'Code', value: row => row.code },
     { key: 'name', label: 'Name', value: row => row.name },
-    { key: 'actions', label: 'Actions', value: () => '', render: row => <Button variant="ghost" size="icon" title="Edit programme" aria-label={`Edit ${row.code}`} onClick={() => setEditing(row)}><PencilSimple weight="fill" /></Button> },
+    { key: 'actions', label: 'Actions', sortable: false, value: () => '', render: row => <Button variant="ghost" size="icon" title="Edit programme" aria-label={`Edit ${row.code}`} onClick={() => setEditing(row)}><PencilSimple weight="fill" /></Button> },
   ];
   return <>
     <div className="table-toolbar"><p className="text-xs text-muted-foreground">Add programmes first; subjects and students refer to them by code.</p>
       <Button className="ml-auto" onClick={() => setEditing('new')}><Plus weight="fill" />Add programme</Button></div>
-    <DataTable rows={programs} columns={columns} rowKey={row => row.id} />
+    <DataTable rows={programs} columns={columns} rowKey={row => row.id} numbered />
     <RecordFormDialog open={editing !== null} onOpenChange={open => { if (!open) setEditing(null); }}
       title={current ? 'Edit programme' : 'Add programme'} description="A programme is a degree course, such as B.Sc. Computer Science."
       fields={fields} schema={programSchema} defaults={{ code: current?.code ?? '', name: current?.name ?? '' }}

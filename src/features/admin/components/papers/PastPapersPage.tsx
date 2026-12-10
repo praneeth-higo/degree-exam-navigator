@@ -36,7 +36,7 @@ export function PastPapersPage() {
     { key: 'year', label: 'Year', numeric: true, value: row => row.year },
     { key: 'assessment', label: 'Assessment', value: row => row.assessment_label ?? '—' },
     { key: 'added', label: 'Added', value: row => row.created_at, render: row => format(parseISO(row.created_at), 'd MMM yyyy') },
-    { key: 'open', label: 'File', value: () => '', render: row => <Button variant="outline" size="sm" aria-label={`Open ${row.title}`} onClick={() => void open(row)}><FilePdf weight="fill" />Open</Button> },
+    { key: 'open', label: 'File', sortable: false, value: () => '', render: row => <Button variant="outline" size="sm" aria-label={`Open ${row.title}`} onClick={() => void open(row)}><FilePdf weight="fill" />Open</Button> },
   ];
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['question-papers'] });
   return <>

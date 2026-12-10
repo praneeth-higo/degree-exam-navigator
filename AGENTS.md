@@ -57,6 +57,9 @@ use the editor.
 - Student login creation is a server function plus the service-role-only `link_student_login` RPC, replacing the Edge Function named in the brief because this stack does not use Edge Functions.
 - Per-student login provisioning lives in `features/admin/api/student-logins.server.ts` and asks the service-role-only `link_existing_student_login` RPC before creating a user; the database decides whether an existing account may be linked, so roles are never judged in app code.
 
+- Summary counts above tables come from head-count queries in `features/admin/api/counts.ts`, keyed under the list's query key so list invalidations refresh them; never count loaded rows, which are capped.
+- Admin list tables use `CappedTable` (numbered, footer, 200-row cap applied after sorting); mark action, chip and file columns `sortable: false`.
+
 ## Evaluation (Phase 3)
 
 - Built teacher screens register in `src/features/teacher/pages.tsx` like the admin registry; the `$role/$page` route reads both.

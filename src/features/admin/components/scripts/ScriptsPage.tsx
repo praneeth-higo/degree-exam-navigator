@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { format, parseISO } from 'date-fns';
 import { EmptyState } from '@/components/data/EmptyState';
+import { SummaryStrip } from '@/components/data/SummaryStrip';
 import { PageHeader } from '@/components/layout/PageHeader';
+import { scriptCountsOptions } from '../../api/counts';
 import { assessmentsOptions, cyclesOptions, examsOptions } from '../../api/cycles';
 import { studentsOptions, subjectsOptions } from '../../api/master-data';
 import type { MatchContext } from '../../api/script-match';
@@ -26,6 +28,7 @@ export function ScriptsPage() {
   const exam = exams.data?.find(entry => entry.id === picked.exam) ?? exams.data?.[0];
   const subject = exam ? subjectOf(exam.subject_id) : undefined;
   const scripts = useQuery({ ...scriptsOptions(exam?.id ?? ''), enabled: Boolean(exam) });
+  const counts = useQuery({ ...scriptCountsOptions(exam?.id ?? '', subject?.program_id ?? '', subject?.semester ?? 0), enabled: Boolean(exam && subject) });
   const expected = useMemo(() => subject ? students.filter(student => student.is_active && student.program_id === subject.program_id && student.semester === subject.semester) : [], [students, subject]);
   const context = useMemo((): MatchContext => ({
     subjectCode: subject?.code ?? '',
@@ -45,11 +48,9 @@ export function ScriptsPage() {
     {(assessments.error ?? exams.error ?? scripts.error) && <p role="alert" className="mb-4 text-sm text-danger">{(assessments.error ?? exams.error ?? scripts.error)?.message}</p>}
     {!loading && (!exam || !subject) && <EmptyState title="No exam to upload scripts for" description="Create a cycle and an assessment, then import its schedule in Cycles & schedule. Each scheduled subject appears here." />}
     {exam && subject && assessment && <>
-      <div className="mb-5"><dl className="summary-grid" aria-label="Exam summary">
-        <div><dt>Exam date</dt><dd>{format(parseISO(exam.exam_date), 'd MMM yyyy')}</dd></div>
-        <div><dt>Expected students</dt><dd className="tabular-nums">{expected.length}</dd></div>
-        <div><dt>Scripts uploaded</dt><dd className="tabular-nums">{scripts.data?.length ?? '…'}</dd></div>
-      </dl></div>
+      <p className="mb-2 text-xs text-muted-foreground">Exam date: {format(parseISO(exam.exam_date), 'd MMM yyyy')}</p>
+      <SummaryStrip label="Script totals for this exam" failed={counts.isError}
+        items={[{ label: 'Expected', value: counts.data?.expected }, { label: 'Uploaded', value: counts.data?.uploaded }, { label: 'Missing', value: counts.data?.missing }]} />
       <ScriptUploadPanel key={exam.id} examId={exam.id} subjectCode={subject.code} context={context} onUploaded={() => void queryClient.invalidateQueries({ queryKey: ['answer-scripts', exam.id] })} />
       <CoverageCard expected={expected} uploadedStudentIds={uploadedIds} fileLabel={`${subject.code}-${assessment.name.replace(/[^A-Za-z0-9]+/g, '-')}`} />
       <ScriptsTable scripts={scripts.data ?? []} />

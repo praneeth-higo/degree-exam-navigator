@@ -85,3 +85,12 @@ Substitution: the change is in the protected server function and a database rout
 - [x] Checked in the running app with temporary accounts: assign and remove, match, upload, replace, coverage CSV, open, teacher list, teacher self-check.
 
 Not in this phase: marks entry, publishing, revaluation, deleting scripts.
+
+## Phase 2.3: Table polish and count summaries
+
+- [x] Shared table: optional "#" column (on for admin list tables), "Showing X of Y records" footer with the unfiltered total when filtered, sort arrows only on sortable columns.
+- [x] Count cards above Students, Subjects, Users & roles, Evaluator assignment and Answer scripts, counted by the database.
+- [x] Evaluator assignment rows share one height.
+- [x] Checked all five screens in the running app against the database totals.
+
+No database changes. Tables still show at most 200 rows at a time (no page buttons were asked for).

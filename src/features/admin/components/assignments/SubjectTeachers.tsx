@@ -15,17 +15,19 @@ const teacherName = (teacher: Profile | undefined) => teacher ? (teacher.full_na
 /** Teachers assigned to one subject as chips, with a dropdown of active teachers to add another. */
 export function SubjectTeachers({ subject, assigned, teachers, busy, onAdd, onRemove }: Props) {
   const available = teachers.filter(teacher => teacher.is_active && !assigned.some(entry => entry.teacher_id === teacher.id));
-  return <div className="flex flex-wrap items-center gap-2">
+  return <div className="flex min-h-8 items-center justify-between gap-3">
+    <div className="flex max-w-md min-w-0 flex-wrap items-center gap-1.5">
     {assigned.length === 0 && <StatusBadge tone="danger">No teacher</StatusBadge>}
     {assigned.map(entry => {
       const name = teacherName(teachers.find(teacher => teacher.id === entry.teacher_id));
-      return <span key={entry.id} className="inline-flex items-center gap-1 rounded-sm border bg-secondary py-0.5 pl-2 text-xs">
+      return <span key={entry.id} className="inline-flex h-6 items-center gap-1 rounded-sm border bg-secondary pl-2 text-xs">
         {name}
-        <Button variant="ghost" size="icon" className="size-6" disabled={busy} title={`Remove ${name}`} aria-label={`Remove ${name} from ${subject.code}`} onClick={() => onRemove(entry.id)}><X weight="fill" size={10} /></Button>
+        <Button variant="ghost" size="icon" className="size-5" disabled={busy} title={`Remove ${name}`} aria-label={`Remove ${name} from ${subject.code}`} onClick={() => onRemove(entry.id)}><X weight="fill" size={10} /></Button>
       </span>;
     })}
+    </div>
     <Select value="" onValueChange={teacherId => onAdd(subject.id, teacherId)} disabled={busy || available.length === 0}>
-      <SelectTrigger className="h-8 w-40 text-xs" aria-label={`Add teacher to ${subject.code}`}><SelectValue placeholder={available.length === 0 ? 'No teachers to add' : 'Add teacher'} /></SelectTrigger>
+      <SelectTrigger className="h-8 w-40 shrink-0 text-xs" aria-label={`Add teacher to ${subject.code}`}><SelectValue placeholder={available.length === 0 ? 'No teachers to add' : 'Add teacher'} /></SelectTrigger>
       <SelectContent>{available.map(teacher => <SelectItem key={teacher.id} value={teacher.id}>{teacherName(teacher)}</SelectItem>)}</SelectContent>
     </Select>
   </div>;

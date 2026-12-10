@@ -24,7 +24,7 @@ export function ScriptsTable({ scripts }: { scripts: readonly ScriptRow[] }) {
     { key: 'status', label: 'Status', value: row => scriptStatusLabel[row.status] ?? row.status, render: row => <StatusBadge tone={tones[row.status] ?? 'pending'}>{scriptStatusLabel[row.status] ?? row.status}</StatusBadge> },
     { key: 'uploaded', label: 'Uploaded at', value: row => row.uploaded_at, render: row => formatIst(row.uploaded_at) },
     { key: 'size', label: 'Size', numeric: true, value: row => row.file_size ?? 0, render: row => formatBytes(row.file_size) },
-    { key: 'open', label: 'File', value: () => '', render: row => <Button variant="outline" size="sm" aria-label={`Open script of ${row.roll_no}`} onClick={() => void open(row)}><FilePdf weight="fill" />Open</Button> },
+    { key: 'open', label: 'File', sortable: false, value: () => '', render: row => <Button variant="outline" size="sm" aria-label={`Open script of ${row.roll_no}`} onClick={() => void open(row)}><FilePdf weight="fill" />Open</Button> },
   ];
   return <section aria-labelledby="scripts-heading">
     <h2 id="scripts-heading" className="section-heading">Uploaded scripts</h2>
