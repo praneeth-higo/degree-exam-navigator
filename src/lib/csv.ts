@@ -5,7 +5,8 @@ export interface CsvResult { rows: CsvRow[]; error: string | null }
 export const maxImportRows = 1000;
 
 /** Reads CSV text with a header row; column names are matched in lower case. */
-export function parseCsvText(text: string, required: readonly string[], maxRows = maxImportRows): CsvResult {
+/** Optional columns are read only when the file has them; a row has no key for an absent optional column. */
+export function parseCsvText(text: string, required: readonly string[], maxRows = maxImportRows, optional: readonly string[] = []): CsvResult {
   const parsed = Papa.parse<Record<string, unknown>>(text.replace(/^\uFEFF/, ''), {
     header: true, skipEmptyLines: 'greedy', transformHeader: header => header.trim().toLowerCase(),
   });
@@ -17,6 +18,7 @@ export function parseCsvText(text: string, required: readonly string[], maxRows 
   const rows = parsed.data.map(record => {
     const row: CsvRow = {};
     for (const column of required) row[column] = String(record[column] ?? '').trim();
+    for (const column of optional) if (headers.includes(column)) row[column] = String(record[column] ?? '').trim();
     return row;
   });
   return { rows, error: null };

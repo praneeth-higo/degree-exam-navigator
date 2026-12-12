@@ -20,13 +20,15 @@ interface ImportWizardProps<T> {
   /** Extra inputs shown on the confirm step (for example a temporary password); `ready` must be true to confirm. */
   fields?: ReactNode; ready?: boolean;
   hint?: string; rejectedLabel?: string;
+  /** Columns the file may leave out; read only when present. */
+  optionalColumns?: readonly string[];
 }
 type Stage<T> =
   | { step: 'choose' }
   | { step: 'preview'; fileName: string; checked: CheckedRow[]; valid: (T & { row: number })[] }
   | { step: 'done'; summary: ImportSummary; skipped: CheckedRow[] };
 
-export function ImportWizard<T>({ open, onOpenChange, title, templateUrl, columns, schema, run, onDone, maxRows = maxImportRows, fields, ready = true, hint = 'Rows that already exist are updated, never duplicated.', rejectedLabel = 'Rejected' }: ImportWizardProps<T>) {
+export function ImportWizard<T>({ open, onOpenChange, title, templateUrl, columns, schema, run, onDone, maxRows = maxImportRows, fields, ready = true, hint = 'Rows that already exist are updated, never duplicated.', rejectedLabel = 'Rejected', optionalColumns = [] }: ImportWizardProps<T>) {
   const [stage, setStage] = useState<Stage<T>>({ step: 'choose' });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -36,7 +38,7 @@ export function ImportWizard<T>({ open, onOpenChange, title, templateUrl, column
     if (!file) return;
     setError('');
     if (!/\.csv$/i.test(file.name)) { setError('Choose a CSV file (.csv).'); return; }
-    const parsed = parseCsvText(await file.text(), columns, maxRows);
+    const parsed = parseCsvText(await file.text(), columns, maxRows, optionalColumns);
     if (parsed.error) { setError(parsed.error); return; }
     setStage({ step: 'preview', fileName: file.name, ...checkRows(parsed.rows, schema) });
   }
@@ -57,7 +59,7 @@ export function ImportWizard<T>({ open, onOpenChange, title, templateUrl, column
     <DialogDescription>{stage.step === 'choose' ? `Step 1 of 3 · Choose a CSV file with up to ${maxRows} rows.` : stage.step === 'preview' ? 'Step 2 of 3 · Check the rows, then confirm.' : 'Step 3 of 3 · Import summary.'}</DialogDescription>
     {error && <p role="alert" className="text-sm text-danger">{error}</p>}
     {stage.step === 'choose' && <div className="grid gap-4">
-      <p className="text-xs leading-6 text-muted-foreground">Columns: <span className="font-medium text-foreground">{columns.join(', ')}</span>. {hint}</p>
+      <p className="text-xs leading-6 text-muted-foreground">Columns: <span className="font-medium text-foreground">{columns.join(', ')}</span>.{optionalColumns.length > 0 && ` Optional: ${optionalColumns.join(', ')}.`} {hint}</p>
       <div className="flex flex-wrap gap-3">
         <Button variant="outline" asChild><a href={templateUrl} download><DownloadSimple weight="fill" />Download template</a></Button>
         <Button asChild><label className="cursor-pointer"><FileCsv weight="fill" />Choose CSV file<input className="sr-only" type="file" accept=".csv,text/csv" aria-label="CSV file" onChange={choose} /></label></Button>
@@ -65,7 +67,7 @@ export function ImportWizard<T>({ open, onOpenChange, title, templateUrl, column
     </div>}
     {stage.step === 'preview' && <>
       <p className="text-xs text-muted-foreground"><span className="font-medium text-foreground">{stage.fileName}</span> · {stage.valid.length} ready · {stage.checked.length - stage.valid.length} with errors (these will be skipped)</p>
-      <ImportPreview columns={columns} rows={stage.checked} />
+      <ImportPreview columns={[...columns, ...optionalColumns]} rows={stage.checked} />
       {fields}
       <div className="mt-2 flex justify-end gap-2">
         <Button variant="outline" disabled={busy} onClick={() => { setStage({ step: 'choose' }); setError(''); }}>Choose another file</Button>

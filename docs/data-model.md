@@ -104,3 +104,18 @@ No new tables. `importTeachers` (server function, admin session verified first) 
 - `assign_imported_teacher(_actor_id, _teacher_id, _full_name, _subject_codes)` — service role only; teacher accounts only; fills an empty name; inserts missing `teacher_subjects` rows (`ON CONFLICT DO NOTHING`) and returns how many were added. Never deletes.
 - New accounts go through `configure_created_account` (role `teacher`, `must_change_password = true`, `user_created` audit entry).
 - Audit: `teachers_imported` once per import (counts in `details`), `evaluator_assigned` per added assignment with the importing admin as actor.
+
+## Registration and demo payment (Phase 4.3)
+
+- `exams.fee_amount` numeric(10,2), default 500, never negative.
+- `exam_registrations(student_id, exam_id, status 'pending_payment'|'paid', fee_amount snapshot, payment_id, created_at, paid_at)`, unique per student and exam; removed with the student or exam.
+- `payments(student_id, amount, status 'success', method 'mock', reference unique, paid_at)`.
+- Access: a student reads only their own rows, admins read all, nobody inserts, updates or deletes from the app.
+
+| Procedure | Who | What it does |
+| --- | --- | --- |
+| `list_registerable_exams()` | student only | active-cycle exams of the student's programme and semester, with fee and any registration |
+| `register_for_exams(exam_ids)` | student only | refuses the whole call if any exam is not eligible; skips exams already registered; copies the fee; audit `exams_registered` |
+| `mock_pay(registration_ids)` | student only | DEMO ONLY. All rows must be the caller's and pending (rows are locked, so a double click cannot pay twice); amount summed in SQL; reference `MOCK-` + 8 characters; audit `mock_payment` |
+
+`import_schedule` accepts an optional `fee`; absent or blank keeps the existing fee (new exams get 500).

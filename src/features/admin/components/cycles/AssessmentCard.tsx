@@ -4,7 +4,7 @@ import { FilePdf, PencilSimple, UploadSimple } from '@phosphor-icons/react';
 import { ImportWizard } from '@/components/data/ImportWizard';
 import { Button } from '@/components/ui/button';
 import { importSchedule, uploadSchedulePdf, type Assessment } from '../../api/cycles';
-import { scheduleCsvColumns, scheduleCsvSchema } from '../../api/cycle-schema';
+import { scheduleCsvColumns, scheduleCsvOptionalColumns, scheduleCsvSchema } from '../../api/cycle-schema';
 import { openStoredFile } from '../../api/files';
 import { ScheduleTable } from './ScheduleTable';
 
@@ -47,7 +47,7 @@ export function AssessmentCard({ assessment, onEdit }: { assessment: Assessment;
     {message && <p role={message.tone === 'danger' ? 'alert' : 'status'} className={`mt-2 text-xs ${message.tone === 'danger' ? 'text-danger' : 'text-success'}`}>{message.text}</p>}
     <ScheduleTable assessment={assessment} />
     <ImportWizard open={importing} onOpenChange={setImporting} title={`Import schedule · ${assessment.name}`} templateUrl="/templates/schedule.csv"
-      columns={scheduleCsvColumns} schema={scheduleCsvSchema(assessment.name)} run={rows => importSchedule(assessment.id, rows)}
+      columns={scheduleCsvColumns} optionalColumns={scheduleCsvOptionalColumns} schema={scheduleCsvSchema(assessment.name)} run={rows => importSchedule(assessment.id, rows)}
       onDone={() => void queryClient.invalidateQueries({ queryKey: ['exams', assessment.id] })} />
   </section>;
 }

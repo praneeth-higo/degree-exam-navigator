@@ -165,12 +165,69 @@ export type Database = {
         }
         Relationships: []
       }
+      exam_registrations: {
+        Row: {
+          created_at: string
+          exam_id: string
+          fee_amount: number
+          id: string
+          paid_at: string | null
+          payment_id: string | null
+          status: string
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          exam_id: string
+          fee_amount: number
+          id?: string
+          paid_at?: string | null
+          payment_id?: string | null
+          status?: string
+          student_id: string
+        }
+        Update: {
+          created_at?: string
+          exam_id?: string
+          fee_amount?: number
+          id?: string
+          paid_at?: string | null
+          payment_id?: string | null
+          status?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "exam_registrations_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exam_registrations_payment_id_fkey"
+            columns: ["payment_id"]
+            isOneToOne: false
+            referencedRelation: "payments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "exam_registrations_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       exams: {
         Row: {
           assessment_id: string
           created_at: string
           end_time: string
           exam_date: string
+          fee_amount: number
           id: string
           max_marks: number
           start_time: string
@@ -184,6 +241,7 @@ export type Database = {
           created_at?: string
           end_time: string
           exam_date: string
+          fee_amount?: number
           id?: string
           max_marks: number
           start_time: string
@@ -196,6 +254,7 @@ export type Database = {
           created_at?: string
           end_time?: string
           exam_date?: string
+          fee_amount?: number
           id?: string
           max_marks?: number
           start_time?: string
@@ -216,6 +275,45 @@ export type Database = {
             columns: ["subject_id"]
             isOneToOne: false
             referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payments: {
+        Row: {
+          amount: number
+          id: string
+          method: string
+          paid_at: string
+          reference: string
+          status: string
+          student_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          id?: string
+          method?: string
+          paid_at?: string
+          reference: string
+          status?: string
+          student_id: string
+        }
+        Update: {
+          amount?: number
+          id?: string
+          method?: string
+          paid_at?: string
+          reference?: string
+          status?: string
+          student_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
             referencedColumns: ["id"]
           },
         ]
@@ -514,6 +612,23 @@ export type Database = {
           uploaded_at: string
         }[]
       }
+      list_registerable_exams: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          assessment_id: string
+          assessment_name: string
+          end_time: string
+          exam_date: string
+          exam_id: string
+          fee_amount: number
+          registration_id: string
+          registration_status: string
+          start_time: string
+          subject_code: string
+          subject_name: string
+          venue: string
+        }[]
+      }
       log_action: {
         Args: {
           _action: string
@@ -524,6 +639,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      mock_pay: { Args: { _registration_ids: string[] }; Returns: Json }
       my_assigned_exams: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -537,6 +653,7 @@ export type Database = {
           subject_name: string
         }[]
       }
+      register_for_exams: { Args: { _exam_ids: string[] }; Returns: Json }
       register_script: {
         Args: {
           _exam_id: string

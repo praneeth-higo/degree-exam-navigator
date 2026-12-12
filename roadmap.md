@@ -123,3 +123,13 @@ Verification: focused account/navigation/dashboard tests passed; public Teacher 
 - [x] Checked in the running app with temporary student and teacher accounts (removed) and by live access tests.
 
 No database changes: the existing access rules already allowed every read. No write access added for students or teachers.
+
+## Phase 4.3: Student exam registration and mock payment
+
+- [x] Database: exam fee, `exam_registrations`, `payments`, and the student-only `list_registerable_exams`, `register_for_exams`, `mock_pay` routines (no direct writes).
+- [x] Admin: Fee (rupees) column and field in Cycles & schedule; schedule CSV accepts an optional `fee` column.
+- [x] Student Register at `/student/register` with select all, sticky summary and success dialog.
+- [x] Student Payments at `/student/payments` with Pending and History tabs, demo checkout and success dialog.
+- [x] Checked in the running app with a temporary student (removed) and by live rule tests.
+
+Not in this phase: admin monitoring of registrations and payments, hall tickets.
