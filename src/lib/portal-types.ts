@@ -10,6 +10,7 @@ export interface NavItem {
   icon: Icon;
   path: string;
   roles: readonly PortalRole[];
+  enabled: boolean;
   children?: readonly NavItem[];
 }
 

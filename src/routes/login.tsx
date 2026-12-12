@@ -9,7 +9,7 @@ export const Route = createFileRoute('/login')({
     const role = parseLoginDoor(search['role']);
     return { ...(search['reason'] === 'inactive' ? { reason: 'inactive' } : {}), ...(role ? { role } : {}) };
   },
-  head: () => pageHead('Sign in', 'Sign in to your college examination account as a student, employee or administrator.'),
+  head: () => pageHead('Sign in', 'Sign in to your college examination account as a student, teacher or administrator.'),
   component: Login,
 });
 function Login() {

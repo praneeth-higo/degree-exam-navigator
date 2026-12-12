@@ -69,3 +69,8 @@ use the editor.
 - Teacher import lives in `features/admin/api/teacher-import.server.ts`; the `check_teacher_import_row` and `assign_imported_teacher` RPCs decide codes, roles and assignments, so app code never judges them. Wizard extras go through its `fields`/`ready`/`counts` props, not a new wizard.
 - `/dev/security-check` and `src/features/dev/` are dev-only (`TODO remove before launch`); the route is not-found outside the dev server.
 
+
+## Demo-flow presentation
+
+- Navigation stores enabled flags on every entry; getNav filters and flattens single-child groups, while getPage retains disabled direct URLs to preserve existing links.
+- Add user shares a Teacher/Admin-only schema with the protected server function; student provisioning stays in Master data so alternate callers cannot bypass the dialog.

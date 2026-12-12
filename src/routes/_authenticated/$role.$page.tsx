@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { getPage, isPortalRole, placeholderPhase, roleLabels } from "@/config/nav";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState } from "@/components/data/EmptyState";
@@ -15,6 +15,7 @@ const builtPage = (role: string, page: string) => role === "admin" ? adminPages[
 export const Route = createFileRoute("/_authenticated/$role/$page")({
   validateSearch: (search: Record<string, unknown>): { tab?: string } => typeof search["tab"] === "string" ? { tab: search["tab"] } : {},
   beforeLoad: ({ params }) => {
+    if (params.role === "admin" && params.page === "hall-ticket") throw redirect({ to: "/$role/$page", params: { role: "admin", page: "hall-tickets" }, statusCode: 301, replace: true });
     if (!isPortalRole(params.role) || (!getPage(params.role, params.page) && params.page !== "profile")) throw notFound();
   },
   loader: async ({ params, context }) => { await builtPage(params.role, params.page)?.preload(context.queryClient); },
@@ -36,7 +37,7 @@ function PortalPlaceholder() {
   const entry = getPage(role, page);
   const label = entry?.label ?? "Profile";
   return <><PageHeader title={label} description={`${roleLabels[role]} portal${entry ? ` · ${entry.id}` : ""}`} />
-    <EmptyState title={`${label} is coming next`} description={`Planned for ${placeholderPhase}. This section is not available yet.`}
+    <EmptyState title="Built in a later step" description={`${label} is not available yet.`}
       action={<Button variant="outline" asChild><RoleLink portalRole={role} page="dashboard">Back to dashboard</RoleLink></Button>} />
   </>;
 }

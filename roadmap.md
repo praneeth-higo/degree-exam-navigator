@@ -103,3 +103,14 @@ No database changes. Tables still show at most 200 rows at a time (no page butto
 - [x] Evaluator assignment shows the new assignments right after the import. Checked in the running app with a throwaway teacher (removed) and by live tests.
 
 Substitution: a protected server function plus two service-role-only database routines, not an Edge Function (this stack has none).
+
+## Phase 4.1: Teacher labels and navigation
+
+- [x] Replace Employee labels with Teacher.
+- [x] Restrict Add user to Teacher/Admin, keeping student filters and summaries.
+- [x] Filter disabled navigation, flatten single-child groups, and update dashboard links and placeholders.
+- [x] Run focused tests and check the running app.
+
+No database changes or later-step functionality.
+
+Verification: focused account/navigation/dashboard tests passed; public Teacher entry and login checked in the running app. Signed-in dialogs and menus were not browser-checked because the requester has no matching preview account; no stored accounts were changed for this phase.

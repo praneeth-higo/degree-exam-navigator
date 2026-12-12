@@ -20,7 +20,11 @@ export const listUsers = createServerFn({ method: 'POST' }).middleware([requireS
     return (profiles.data ?? []).map(profile => ({ ...profile, role: roles.data?.find(role => role.user_id === profile.id)?.role ?? 'student' as const }));
   });
 export const createUser = createServerFn({ method: 'POST' }).middleware([requireSupabaseAuth])
-  .inputValidator((input: unknown) => addUserSchema.parse(input))
+  .inputValidator((input: unknown) => {
+    const result = addUserSchema.safeParse(input);
+    if (!result.success) throw new Error(result.error.issues[0]?.message ?? 'Check the account details.');
+    return result.data;
+  })
   .handler(async ({ data, context }) => {
     await requireAdmin(context.supabase);
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');

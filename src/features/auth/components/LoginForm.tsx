@@ -35,7 +35,7 @@ export function LoginForm({ notice = '', door }: { notice?: string; door?: Porta
       }
       if (!canEnterDoor(identity.profile.role, door)) {
         await supabase.auth.signOut();
-        throw new Error(`This is not ${door === 'student' ? 'a' : 'an'} ${doorLabel(door ?? identity.profile.role).toLowerCase()} account. Go back and choose the right sign in.`);
+        throw new Error(`This is not ${door === 'admin' ? 'an' : 'a'} ${doorLabel(door ?? identity.profile.role).toLowerCase()} account. Go back and choose the right sign in.`);
       }
       queryClient.setQueryData(identityKey, identity);
       if (identity.profile.must_change_password) await navigate({ to: '/change-password', replace: true });

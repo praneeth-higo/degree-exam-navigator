@@ -2,7 +2,7 @@ import type { PortalRole } from '@/lib/portal-types';
 export interface LoginDoor { role: PortalRole; label: string; description: string }
 export const loginDoors: LoginDoor[] = [
   { role: 'student', label: 'Student', description: 'Registration, hall tickets and results' },
-  { role: 'teacher', label: 'Employee', description: 'Marks entry, revaluation and duties' },
+  { role: 'teacher', label: 'Teacher', description: 'Marks entry, revaluation and duties' },
   { role: 'admin', label: 'Admin', description: 'Examination office administration' },
 ];
 export function parseLoginDoor(value: unknown): PortalRole | undefined {

@@ -27,7 +27,7 @@ export function RoleDashboard({ data, role, exams }: { data: DashboardData; role
     <section className="greeting-banner"><div><p className="greeting-kicker">{student ? "Your next chapter starts here" : "Nov 2026 examination cycle"}</p>
       <h2 className="greeting-title">{data.greeting}</h2><p className="greeting-detail">{data.subtitle}</p>
     </div><div className="greeting-actions"><Button variant="ink" asChild>
-      <RoleLink portalRole={role} page={student ? "hall-ticket" : "marks-entry"}>{student ? <Ticket weight="fill" /> : <PencilSimple weight="fill" />}{student ? "View hall ticket" : "Enter marks"}<ArrowUpRight weight="fill" /></RoleLink>
+      <RoleLink portalRole={role} page={student ? "hall-ticket" : "scripts"}>{student ? <Ticket weight="fill" /> : <PencilSimple weight="fill" />}{student ? "View hall ticket" : "Enter marks"}<ArrowUpRight weight="fill" /></RoleLink>
     </Button><Button variant="bannerOutline" asChild><RoleLink portalRole={role} page="schedule"><CalendarDots weight="fill" />View schedule</RoleLink></Button></div></section>
     <div className="stat-grid">{data.stats.map((stat) => <StatCard stat={stat} key={stat.label} />)}</div>
     <div className="dashboard-grid"><div><ChartCard title={student ? "Your academic journey" : "Evaluation progress"}

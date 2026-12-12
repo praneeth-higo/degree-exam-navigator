@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { canEnterDoor, loginDoors, parseLoginDoor } from './login-doors';
 describe('login doors', () => {
-  it('offers exactly Student, Employee and Admin entries', () => {
-    expect(loginDoors.map((door) => door.label)).toEqual(['Student', 'Employee', 'Admin']);
+  it('offers exactly Student, Teacher and Admin entries', () => {
+    expect(loginDoors.map((door) => door.label)).toEqual(['Student', 'Teacher', 'Admin']);
   });
   it('lets an account in only through the entry matching its role', () => {
     expect(canEnterDoor('admin', 'admin')).toBe(true);
