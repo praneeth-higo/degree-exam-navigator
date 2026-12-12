@@ -410,6 +410,139 @@ export type Database = {
           },
         ]
       }
+      result_batches: {
+        Row: {
+          exam_id: string
+          published_at: string | null
+          return_remark: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          submitted_at: string | null
+          submitted_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          exam_id: string
+          published_at?: string | null
+          return_remark?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string | null
+          submitted_by?: string | null
+        }
+        Update: {
+          exam_id?: string
+          published_at?: string | null
+          return_remark?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          submitted_at?: string | null
+          submitted_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "result_batches_exam_id_fkey"
+            columns: ["exam_id"]
+            isOneToOne: true
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "result_batches_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "result_batches_submitted_by_fkey"
+            columns: ["submitted_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      script_marks: {
+        Row: {
+          entered_by: string | null
+          marks: number
+          script_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          entered_by?: string | null
+          marks: number
+          script_id: string
+          updated_at?: string
+        }
+        Update: {
+          entered_by?: string | null
+          marks?: number
+          script_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "script_marks_entered_by_fkey"
+            columns: ["entered_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "script_marks_script_id_fkey"
+            columns: ["script_id"]
+            isOneToOne: true
+            referencedRelation: "answer_scripts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      script_marks_history: {
+        Row: {
+          changed_at: string
+          changed_by: string | null
+          id: string
+          marks: number
+          script_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          changed_at?: string
+          changed_by?: string | null
+          id?: string
+          marks: number
+          script_id: string
+        }
+        Update: {
+          changed_at?: string
+          changed_by?: string | null
+          id?: string
+          marks?: number
+          script_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "script_marks_history_changed_by_fkey"
+            columns: ["changed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "script_marks_history_script_id_fkey"
+            columns: ["script_id"]
+            isOneToOne: false
+            referencedRelation: "answer_scripts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       students: {
         Row: {
           created_at: string
@@ -604,8 +737,15 @@ export type Database = {
         Returns: undefined
       }
       list_my_scripts: {
-        Args: { _exam_id: string }
+        Args: { _exam_id?: string }
         Returns: {
+          batch_published_at: string
+          batch_status: string
+          batch_submitted_at: string
+          exam_id: string
+          marks: number
+          max_marks: number
+          return_remark: string
           roll_no: string
           script_id: string
           status: string
@@ -663,10 +803,15 @@ export type Database = {
         }
         Returns: string
       }
+      save_marks: {
+        Args: { _marks: number; _script_id: string }
+        Returns: Json
+      }
       set_account_status: {
         Args: { _active: boolean; _actor_id: string; _user_id: string }
         Returns: undefined
       }
+      submit_result_batch: { Args: { _exam_id: string }; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "teacher" | "student"

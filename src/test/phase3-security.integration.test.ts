@@ -132,7 +132,7 @@ describe.skipIf(!url || !secret || !key)('Live Phase 3 evaluator and answer-scri
   it('gives teachers roll numbers and counts for assigned exams, never names or emails', async () => {
     const mine = await users.teacherA.api.rpc('list_my_scripts', { _exam_id: examA });
     expect(mine.data).toHaveLength(1);
-    expect(Object.keys(mine.data?.[0] ?? {}).sort()).toEqual(['roll_no', 'script_id', 'status', 'uploaded_at']);
+    expect(Object.keys(mine.data?.[0] ?? {}).sort()).toEqual(['batch_published_at', 'batch_status', 'batch_submitted_at', 'exam_id', 'marks', 'max_marks', 'return_remark', 'roll_no', 'script_id', 'status', 'uploaded_at']);
     expect(mine.data?.[0]).toMatchObject({ roll_no: rollIn, status: 'uploaded' });
     expect((await users.teacherB.api.rpc('list_my_scripts', { _exam_id: examA })).error?.message).toBe('This subject is not assigned to you');
     for (const who of ['admin', 'student'] as const) expect((await users[who].api.rpc('list_my_scripts', { _exam_id: examA })).error?.message).toBe('Teacher access required');

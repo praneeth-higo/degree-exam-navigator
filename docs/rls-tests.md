@@ -69,7 +69,7 @@ Automated in `src/test/phase3-security.integration.test.ts` with temporary fake 
 - Only an admin can upload a script file or call `register_script`. The routine refuses a file that is not in the store, an unknown roll number, a student outside the subject's programme and semester, and a path that does not match the roll number and subject code. A second registration replaces the first; both are in the audit log. Admins cannot insert or delete script rows directly, and cannot remove a recorded file.
 - Once a script is `in_evaluation`, overwriting the file and re-registering are both refused.
 - A teacher reads only script rows and files of assigned subjects; another teacher, a student and an anonymous caller get no rows and no signed link; a teacher cannot overwrite a file; a deactivated teacher gets no link.
-- `list_my_scripts` returns exactly `script_id`, `roll_no`, `status`, `uploaded_at`, refuses unassigned exams and non-teachers. `my_assigned_exams` returns only assigned exams with counts and refuses students and anonymous callers. Teachers still read no `students` rows.
+- `list_my_scripts` returns `script_id`, `exam_id`, `roll_no`, `status`, `uploaded_at`, marks, the exam's maximum and the batch status, remark and dates (never a name or email), refuses unassigned exams and non-teachers. `my_assigned_exams` returns only assigned exams with counts and refuses students and anonymous callers. Teachers still read no `students` rows.
 
 Unit tests in `src/features/admin/api/script-match.test.ts` cover the file statuses shown before upload (ready, student not found, wrong subject, not in the programme and semester, already uploaded, not a PDF, over 15 MB, duplicate in the batch).
 
