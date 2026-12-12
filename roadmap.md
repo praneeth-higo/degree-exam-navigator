@@ -114,3 +114,12 @@ Substitution: a protected server function plus two service-role-only database ro
 No database changes or later-step functionality.
 
 Verification: focused account/navigation/dashboard tests passed; public Teacher entry and login checked in the running app. Signed-in dialogs and menus were not browser-checked because the requester has no matching preview account; no stored accounts were changed for this phase.
+
+## Phase 4.2: Schedule and past papers for students and teachers (read-only)
+
+- [x] Student Schedule at `/student/schedule`: active-cycle exams for the student's programme and semester, grouped by assessment, with the official PDF link and three empty states.
+- [x] Teacher Schedule & duties at `/teacher/schedule`: assigned subjects by default, "Show all exams" toggle, programme and semester columns.
+- [x] One shared `PastPapersBrowser` for `/student/past-papers` and `/teacher/past-papers` with subject, year, assessment and search filters; files open through 5-minute links.
+- [x] Checked in the running app with temporary student and teacher accounts (removed) and by live access tests.
+
+No database changes: the existing access rules already allowed every read. No write access added for students or teachers.

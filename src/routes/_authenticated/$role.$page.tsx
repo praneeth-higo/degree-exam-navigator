@@ -6,11 +6,12 @@ import { Button } from "@/components/ui/button";
 import { RoleLink } from "@/components/layout/RoleLink";
 import { ProfilePage } from "@/features/auth/components/ProfilePage";
 import { adminPages } from "@/features/admin/pages";
+import { studentPages } from "@/features/student/pages";
 import { teacherPages } from "@/features/teacher/pages";
 import { pageHead } from "@/lib/page-head";
 
 /** Screens that are built, by role; every other menu page shows the placeholder. */
-const builtPage = (role: string, page: string) => role === "admin" ? adminPages[page] : role === "teacher" ? teacherPages[page] : undefined;
+const builtPage = (role: string, page: string) => role === "admin" ? adminPages[page] : role === "teacher" ? teacherPages[page] : role === "student" ? studentPages[page] : undefined;
 
 export const Route = createFileRoute("/_authenticated/$role/$page")({
   validateSearch: (search: Record<string, unknown>): { tab?: string } => typeof search["tab"] === "string" ? { tab: search["tab"] } : {},

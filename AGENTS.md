@@ -70,6 +70,12 @@ use the editor.
 - `/dev/security-check` and `src/features/dev/` are dev-only (`TODO remove before launch`); the route is not-found outside the dev server.
 
 
+## Read-only portals (Phase 4.2)
+
+- Screens shared by roles live in `src/features/shared`; role folders hold thin wrappers passing the default scope, so views cannot drift.
+- Student screens register in `src/features/student/pages.tsx`, like the other registries.
+- Own scope comes from `shared/api/my-scope.ts` (session); default scopes only filter the view, RLS decides what is readable.
+
 ## Demo-flow presentation
 
 - Navigation stores enabled flags on every entry; getNav filters and flattens single-child groups, while getPage retains disabled direct URLs to preserve existing links.
