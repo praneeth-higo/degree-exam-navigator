@@ -76,3 +76,7 @@ Unit tests in `src/features/admin/api/script-match.test.ts` cover the file statu
 ### Manual self-check (development preview only)
 
 Open `/dev/security-check` while signed in. It shows your role and prints PASS or FAIL for the fixed checks of that role. Paste a stored script path (`{exam_id}/{ROLLNO}_{SUBJECTCODE}.pdf`) to include the signed-link check: a student pastes any path, a teacher pastes a path from a subject not assigned to them, an admin pastes any path. The page is marked `TODO remove before launch` and answers "not found" in a published build.
+
+## Phase 4.5 access checks
+
+`src/test/phase4-5-marks.integration.test.ts` (live, temporary data): only the assigned teacher saves marks (range and 0.5 steps enforced, every version kept); other teachers and students read nothing from `script_marks`, `script_marks_history` or `result_batches`; nobody, admin included, writes those tables directly; history rows cannot be rewritten; submitting needs marks on every script, locks marks afterwards, and a returned batch reopens them.

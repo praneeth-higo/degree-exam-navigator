@@ -119,3 +119,19 @@ No new tables. `importTeachers` (server function, admin session verified first) 
 | `mock_pay(registration_ids)` | student only | DEMO ONLY. All rows must be the caller's and pending (rows are locked, so a double click cannot pay twice); amount summed in SQL; reference `MOCK-` + 8 characters; audit `mock_payment` |
 
 `import_schedule` accepts an optional `fee`; absent or blank keeps the existing fee (new exams get 500).
+
+## Marks entry and result batches (Phase 4.5)
+
+| Table | Holds | Access |
+| --- | --- | --- |
+| `script_marks` | current total marks of one script (`script_id` key, `marks` numeric(5,1) >= 0, `entered_by`, `updated_at`) | read: admin, assigned teacher; no direct writes |
+| `script_marks_history` | every saved version (`script_id`, `marks`, `changed_by`, `changed_at`), filled by a trigger, insert-only | read: admin, assigned teacher; no direct writes |
+| `result_batches` | one row per exam: `status` draft / pending_approval / returned / published, who submitted and reviewed, `return_remark`, `published_at` | read: admin, assigned teacher; no direct writes |
+
+| Routine | Caller | Rule |
+| --- | --- | --- |
+| `save_marks(script, marks)` | assigned teacher | 0 to the exam's maximum in steps of 0.5; starts the draft batch; refused while the batch is pending approval or published; script becomes `in_evaluation` |
+| `submit_result_batch(exam)` | assigned teacher | only from draft or returned, only when every uploaded script has marks; batch becomes `pending_approval`, scripts `submitted`, remark cleared, audit entry with the summary |
+| `list_my_scripts(exam)` | assigned teacher | now also returns marks, the exam's maximum and the batch status, remark and dates; still roll number only |
+
+A trigger on `script_marks` blocks any change while the batch is pending approval or published, whoever makes it. Admin approval, return and publishing are a later phase.

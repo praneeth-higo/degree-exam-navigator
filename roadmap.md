@@ -133,3 +133,11 @@ No database changes: the existing access rules already allowed every read. No wr
 - [x] Checked in the running app with a temporary student (removed) and by live rule tests.
 
 Not in this phase: admin monitoring of registrations and payments, hall tickets.
+
+## Phase 4.5: Marks entry and submit for approval
+
+- [x] Database: `script_marks`, insert-only `script_marks_history`, `result_batches`, the lock while a batch is pending approval or published, and the teacher-only `save_marks` / `submit_result_batch` routines.
+- [x] Teacher Scripts: Marks column (saves on Enter or on leaving the box), "N of M scripts marked", "Publish results" with reason text and confirmation summary, batch banners.
+- [x] Checked in the running app with a temporary teacher and temporary exam (removed) and by live rule tests.
+
+Not in this phase: the admin approval screen (approve, return, publish) and student results.
