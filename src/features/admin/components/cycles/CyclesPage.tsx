@@ -1,3 +1,4 @@
+import { DeleteRecordButton } from '../controls/DeleteRecordButton';
 import { useState } from 'react';
 import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { PencilSimple, Plus } from '@phosphor-icons/react';
@@ -45,6 +46,7 @@ export function CyclesPage() {
         <StatusBadge tone={statusTone[cycle.status] ?? 'pending'}>{statusLabel[cycle.status] ?? cycle.status}</StatusBadge>
         <div className="ml-auto flex flex-wrap gap-2">
           <Button variant="outline" onClick={() => setCycleForm('edit')}><PencilSimple weight="fill" />Edit cycle</Button>
+          <DeleteRecordButton entity="cycle" id={cycle.id} label={cycle.name} text />
           <Button variant="outline" onClick={() => setAssessmentForm('new')}><Plus weight="fill" />Add assessment</Button>
         </div>
       </div>

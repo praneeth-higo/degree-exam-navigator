@@ -1,7 +1,9 @@
+import { DeleteRecordButton } from '../controls/DeleteRecordButton';
+import { EditPaperDialog } from './EditPaperDialog';
 import { useState } from 'react';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { format, parseISO } from 'date-fns';
-import { FilePdf, Files, UploadSimple } from '@phosphor-icons/react';
+import { FilePdf, Files, UploadSimple, PencilSimple } from '@phosphor-icons/react';
 import { CappedTable } from '@/components/data/CappedTable';
 import type { TableColumn } from '@/components/data/DataTable';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -21,6 +23,7 @@ export function PastPapersPage() {
   const [year, setYear] = useState('all');
   const [dialog, setDialog] = useState<'single' | 'bulk' | null>(null);
   const [error, setError] = useState('');
+  const [editing, setEditing] = useState<QuestionPaper | null>(null);
   const code = (id: string) => subjects.find(entry => entry.id === id)?.code ?? '—';
   const years = [...new Set(papers.map(paper => paper.year))].sort((a, b) => b - a);
   const usedSubjects = subjects.filter(entry => papers.some(paper => paper.subject_id === entry.id));
@@ -37,6 +40,7 @@ export function PastPapersPage() {
     { key: 'assessment', label: 'Assessment', value: row => row.assessment_label ?? '—' },
     { key: 'added', label: 'Added', value: row => row.created_at, render: row => format(parseISO(row.created_at), 'd MMM yyyy') },
     { key: 'open', label: 'File', sortable: false, value: () => '', render: row => <Button variant="outline" size="sm" aria-label={`Open ${row.title}`} onClick={() => void open(row)}><FilePdf weight="fill" />Open</Button> },
+    { key: 'actions', label: 'Actions', sortable: false, value: () => '', render: row => <span className="flex gap-1"><Button variant="ghost" size="icon" aria-label={`Edit ${row.title}`} onClick={() => setEditing(row)}><PencilSimple weight="fill" /></Button><DeleteRecordButton entity="paper" id={row.id} label={row.title} description="Permanently remove this past paper and its private PDF. This cannot be undone." /></span> },
   ];
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['question-papers'] });
   return <>
@@ -53,6 +57,7 @@ export function PastPapersPage() {
     </div>
     {error && <p role="alert" className="mt-3 text-sm text-danger">{error}</p>}
     <CappedTable rows={filtered} columns={columns} rowKey={row => row.id} />
+    <EditPaperDialog paper={editing} subjects={subjects} onClose={() => setEditing(null)} />
     <PaperUploadDialog open={dialog === 'single'} onOpenChange={next => setDialog(next ? 'single' : null)} subjects={subjects} onDone={() => void refresh()} />
     <BulkPaperUpload open={dialog === 'bulk'} onOpenChange={next => setDialog(next ? 'bulk' : null)} subjects={subjects} onDone={() => void refresh()} />
   </>;

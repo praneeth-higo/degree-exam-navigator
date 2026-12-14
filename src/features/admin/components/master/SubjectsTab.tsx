@@ -1,3 +1,4 @@
+import { DeleteRecordButton } from '../controls/DeleteRecordButton';
 import { useState } from 'react';
 import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { PencilSimple, Plus, UploadSimple } from '@phosphor-icons/react';
@@ -35,7 +36,7 @@ export function SubjectsTab() {
     { key: 'name', label: 'Name', value: row => row.name },
     { key: 'program', label: 'Programme', value: row => programCode(row.program_id) },
     { key: 'semester', label: 'Semester', numeric: true, value: row => row.semester },
-    { key: 'actions', label: 'Actions', sortable: false, value: () => '', render: row => <Button variant="ghost" size="icon" title="Edit subject" aria-label={`Edit ${row.code}`} onClick={() => setEditing(row)}><PencilSimple weight="fill" /></Button> },
+    { key: 'actions', label: 'Actions', sortable: false, value: () => '', render: row => <span className="flex gap-1"><Button variant="ghost" size="icon" title="Edit subject" aria-label={`Edit ${row.code}`} onClick={() => setEditing(row)}><PencilSimple weight="fill" /></Button><DeleteRecordButton entity="subject" id={row.id} label={row.code} /></span> },
   ];
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['subjects'] });
   return <>

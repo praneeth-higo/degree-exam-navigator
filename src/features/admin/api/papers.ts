@@ -18,3 +18,8 @@ export async function uploadPaper(file: File, values: PaperInput, subjectCode: s
   });
   if (error) { await removeStoredFile('question-papers', path); throw new Error(`Could not save ${file.name}. Please try again.`); }
 }
+
+export async function updatePaper(id: string, values: PaperInput) {
+  const { error } = await supabase.from('question_papers').update({ ...values, assessment_label: values.assessment_label || null }).eq('id', id);
+  if (error) throw new Error('Could not update the paper details. Please try again.');
+}

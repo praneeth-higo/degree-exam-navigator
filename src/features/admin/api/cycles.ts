@@ -1,3 +1,4 @@
+import { deleteRecord } from './admin-control';
 import { queryOptions } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/types';
@@ -39,8 +40,7 @@ export async function updateExam(id: string, values: ExamInput) {
   if (error) throw new Error(dbMessage(error, 'Could not save the exam. Please try again.'));
 }
 export async function deleteExam(id: string) {
-  const { error } = await supabase.from('exams').delete().eq('id', id);
-  if (error) throw new Error(dbMessage(error, 'Could not delete the exam. Please try again.'));
+  return deleteRecord('exam', id);
 }
 export async function importSchedule(assessmentId: string, rows: ScheduleCsvRow[]) {
   const { data, error } = await supabase.rpc('import_schedule', { _assessment_id: assessmentId, _rows: rows });

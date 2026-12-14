@@ -689,6 +689,22 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_check_delete_account: {
+        Args: { _actor_id: string; _target_id: string }
+        Returns: Json
+      }
+      admin_delete_record: {
+        Args: { _entity: string; _id: string }
+        Returns: Json
+      }
+      admin_edit_account: {
+        Args: { _actor_id: string; _full_name: string; _target_id: string }
+        Returns: undefined
+      }
+      admin_remove_schedule_pdf: {
+        Args: { _assessment_id: string }
+        Returns: string
+      }
       assign_imported_teacher: {
         Args: {
           _actor_id: string

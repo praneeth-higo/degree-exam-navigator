@@ -1,3 +1,4 @@
+import { DeleteRecordButton } from '../controls/DeleteRecordButton';
 import { useState } from 'react';
 import { useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { PencilSimple, Plus } from '@phosphor-icons/react';
@@ -19,7 +20,7 @@ export function ProgramsTab() {
   const columns: TableColumn<Program>[] = [
     { key: 'code', label: 'Code', value: row => row.code },
     { key: 'name', label: 'Name', value: row => row.name },
-    { key: 'actions', label: 'Actions', sortable: false, value: () => '', render: row => <Button variant="ghost" size="icon" title="Edit programme" aria-label={`Edit ${row.code}`} onClick={() => setEditing(row)}><PencilSimple weight="fill" /></Button> },
+    { key: 'actions', label: 'Actions', sortable: false, value: () => '', render: row => <span className="flex gap-1"><Button variant="ghost" size="icon" title="Edit programme" aria-label={`Edit ${row.code}`} onClick={() => setEditing(row)}><PencilSimple weight="fill" /></Button><DeleteRecordButton entity="programme" id={row.id} label={row.code} /></span> },
   ];
   return <>
     <div className="table-toolbar"><p className="text-xs text-muted-foreground">Add programmes first; subjects and students refer to them by code.</p>

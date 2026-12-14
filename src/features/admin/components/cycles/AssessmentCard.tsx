@@ -1,3 +1,5 @@
+import { DeleteRecordButton } from '../controls/DeleteRecordButton';
+import { removeSchedulePdf } from '../../api/admin-control';
 import { useState, type ChangeEvent } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { FilePdf, PencilSimple, UploadSimple } from '@phosphor-icons/react';
@@ -36,6 +38,7 @@ export function AssessmentCard({ assessment, onEdit }: { assessment: Assessment;
         <p className="mt-1 text-xs text-muted-foreground">{kindLabel[assessment.kind] ?? assessment.kind} · Max marks {assessment.max_marks}</p></div>
       <div className="ml-auto flex flex-wrap gap-2">
         <Button variant="ghost" size="sm" onClick={onEdit}><PencilSimple weight="fill" />Edit</Button>
+        <DeleteRecordButton entity="assessment" id={assessment.id} label={`${assessment.name} assessment`} text />
         <Button variant="outline" size="sm" onClick={() => setImporting(true)}><UploadSimple weight="fill" />Import schedule</Button>
         <Button variant="outline" size="sm" asChild aria-disabled={busy}><label className="cursor-pointer"><FilePdf weight="fill" />{busy ? 'Uploading…' : assessment.schedule_pdf_path ? 'Replace official PDF' : 'Upload official PDF'}
           <input className="sr-only" type="file" accept="application/pdf,.pdf" disabled={busy} aria-label={`Official schedule PDF for ${assessment.name}`} onChange={choosePdf} /></label></Button>
@@ -44,6 +47,7 @@ export function AssessmentCard({ assessment, onEdit }: { assessment: Assessment;
     <p className="mt-3 text-xs">{assessment.schedule_pdf_path
       ? <Button variant="link" className="h-auto px-0" onClick={openPdf}><FilePdf weight="fill" />Open official schedule (PDF)</Button>
       : <span className="text-muted-foreground">No official schedule PDF uploaded yet.</span>}</p>
+    {assessment.schedule_pdf_path && <DeleteRecordButton entity="assessment" id={assessment.id} label={`official PDF for ${assessment.name}`} text description="Remove only the official PDF. The assessment and its exams stay unchanged." action={() => removeSchedulePdf(assessment.id)} />}
     {message && <p role={message.tone === 'danger' ? 'alert' : 'status'} className={`mt-2 text-xs ${message.tone === 'danger' ? 'text-danger' : 'text-success'}`}>{message.text}</p>}
     <ScheduleTable assessment={assessment} />
     <ImportWizard open={importing} onOpenChange={setImporting} title={`Import schedule · ${assessment.name}`} templateUrl="/templates/schedule.csv"

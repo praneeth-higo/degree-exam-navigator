@@ -1,3 +1,4 @@
+import { DeleteRecordButton } from '../controls/DeleteRecordButton';
 import { useState } from 'react';
 import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { Key, PencilSimple, Plus, UploadSimple } from '@phosphor-icons/react';
@@ -42,7 +43,7 @@ export function StudentsTab() {
     { key: 'program', label: 'Programme', value: row => programCode(row.program_id) },
     { key: 'semester', label: 'Semester', numeric: true, value: row => row.semester },
     { key: 'login', label: 'Login', sortable: false, value: row => row.user_id ? 'Has login' : 'No login', render: row => <StatusBadge tone={row.user_id ? 'success' : 'pending'}>{row.user_id ? 'Has login' : 'No login'}</StatusBadge> },
-    { key: 'actions', label: 'Actions', sortable: false, value: () => '', render: row => <Button variant="ghost" size="icon" title="Edit student" aria-label={`Edit ${row.roll_no}`} onClick={() => setEditing(row)}><PencilSimple weight="fill" /></Button> },
+    { key: 'actions', label: 'Actions', sortable: false, value: () => '', render: row => <span className="flex gap-1"><Button variant="ghost" size="icon" title="Edit student" aria-label={`Edit ${row.roll_no}`} onClick={() => setEditing(row)}><PencilSimple weight="fill" /></Button><DeleteRecordButton entity="student" id={row.id} label={row.roll_no} description="Delete only the student record. Its login is kept; delete that separately in Users & roles. Linked scripts, registrations and payments block deletion." /></span> },
   ];
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['students'] });
   return <>

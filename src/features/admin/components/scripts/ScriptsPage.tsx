@@ -53,7 +53,7 @@ export function ScriptsPage() {
         items={[{ label: 'Expected', value: counts.data?.expected }, { label: 'Uploaded', value: counts.data?.uploaded }, { label: 'Missing', value: counts.data?.missing }]} />
       <ScriptUploadPanel key={exam.id} examId={exam.id} subjectCode={subject.code} context={context} onUploaded={() => void queryClient.invalidateQueries({ queryKey: ['answer-scripts', exam.id] })} />
       <CoverageCard expected={expected} uploadedStudentIds={uploadedIds} fileLabel={`${subject.code}-${assessment.name.replace(/[^A-Za-z0-9]+/g, '-')}`} />
-      <ScriptsTable scripts={scripts.data ?? []} />
+      <ScriptsTable key={exam.id} scripts={scripts.data ?? []} examId={exam.id} />
     </>}
   </>;
 }
