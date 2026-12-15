@@ -143,7 +143,7 @@ Not in this phase: admin monitoring of registrations and payments, hall tickets.
 Not in this phase: the admin approval screen (approve, return, publish) and student results.
 
 ## Admin master control
-- [ ] Add protected record deletion, account editing/deletion, and file removal.
-- [ ] Add missing controls across built admin screens, preserving linked data and marks.
+- [x] Add protected record deletion, account editing/deletion, and file removal.
+- [x] Add missing controls across built admin screens, preserving linked data and marks.
 - [ ] Verify access rules and actions in tests and the running app.
 - [x] Owner confirmed: block deletion until linked records are removed deliberately.

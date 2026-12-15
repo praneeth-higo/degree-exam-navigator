@@ -79,3 +79,5 @@ use the editor.
 
 - Navigation stores enabled flags on every entry; getNav filters and flattens single-child groups, while getPage retains disabled direct URLs to preserve existing links.
 - Add user shares a Teacher/Admin-only schema with the protected server function; student provisioning stays in Master data so alternate callers cannot bypass the dialog.
+
+- Admin record-control rules live in `src/features/admin/AGENTS.md`; reuse the protected deletion path so linked records and academic history remain safe.

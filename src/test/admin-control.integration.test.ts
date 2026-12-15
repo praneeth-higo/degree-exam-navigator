@@ -5,7 +5,7 @@ import type { Database } from '@/integrations/supabase/types';
 const url = process.env['SUPABASE_URL']; const key = process.env['SUPABASE_PUBLISHABLE_KEY']; const secret = process.env['SUPABASE_SERVICE_ROLE_KEY'];
 type Client = SupabaseClient<Database>;
 function client(credential: string): Client {
-  return createClient<Database>(url!, credential, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: (input, init) => {
+  return createClient<Database>(url!, credential, { auth: { persistSession: false, autoRefreshToken: false, storageKey: `admin-control-${crypto.randomUUID()}` }, global: { fetch: (input, init) => {
     const headers = new Headers(init?.headers); if (credential.startsWith('sb_') && headers.get('Authorization') === `Bearer ${credential}`) headers.delete('Authorization');
     headers.set('apikey', credential); return fetch(input, { ...init, headers });
   } } });
@@ -59,6 +59,9 @@ describe.skipIf(!url || !key || !secret)('Admin master-control live rules', () =
     expect((await teacher.rpc('save_marks', { _script_id: script, _marks: 25 })).error).toBeNull();
     expect((await remove(admin, 'script', script)).error?.message).toContain('marks history is protected');
     expect((await service.from('script_marks_history').select('marks').eq('script_id', script)).data).toEqual([{ marks: 25 }]);
+    await admin.from('teacher_subjects').delete().eq('teacher_id', accounts[1]!);
+    expect((await service.rpc('admin_check_delete_account', { _actor_id: accounts[0]!, _target_id: accounts[1]! })).error?.message).toContain('marks history');
+    expect((await service.auth.admin.deleteUser(accounts[1]!)).error).not.toBeNull();
     // Clean only this test's marked script using privileged test maintenance.
     await service.from('answer_scripts').delete().eq('id', script);
     await service.from('result_batches').delete().eq('exam_id', exam);

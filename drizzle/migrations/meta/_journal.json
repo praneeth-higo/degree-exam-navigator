@@ -113,6 +113,20 @@
       "when": 1797231341389,
       "tag": "0015_admin_delete_guard_maintenance",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1797320325569,
+      "tag": "0016_protect_marks_history_on_login_delete",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797320428275,
+      "tag": "0017_allow_admin_past_paper_edits",
+      "breakpoints": true
     }
   ]
 }
