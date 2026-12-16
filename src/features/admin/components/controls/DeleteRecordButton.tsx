@@ -8,13 +8,15 @@ import { deleteRecord } from '../../api/admin-control';
 import type { RecordEntity } from '../../api/admin-control-schema';
 
 /** Every delete stays in its confirmation dialog on refusal; no silent success or cascade deletion. */
-export function DeleteRecordButton({ entity, id, label, description, disabled = false, text = false, action }: {
-  entity: RecordEntity; id: string; label: string; description?: string; disabled?: boolean; text?: boolean; action?: () => Promise<string>;
+export function DeleteRecordButton({ entity, id, label, description, disabled = false, text = false, action, refreshKey }: {
+  entity: RecordEntity; id: string; label: string; description?: string; disabled?: boolean; text?: boolean; action?: () => Promise<string>; refreshKey?: readonly string[];
 }) {
   const [open, setOpen] = useState(false);
   const queryClient = useQueryClient();
   const mutation = useMutation({ mutationFn: action ?? (() => deleteRecord(entity, id)), onSuccess: async warning => {
-    await queryClient.invalidateQueries();
+    const keys: Record<RecordEntity, string> = { programme: 'programs', subject: 'subjects', student: 'students', cycle: 'exam-cycles', assessment: 'assessments', exam: 'exams', script: 'answer-scripts', paper: 'question-papers' };
+    await queryClient.invalidateQueries({ refetchType: 'none' });
+    await queryClient.refetchQueries({ queryKey: refreshKey ?? [keys[entity]], type: 'active' });
     setOpen(false);
     if (warning) toast.warning(warning); else toast.success(`${label} deleted.`);
   } });

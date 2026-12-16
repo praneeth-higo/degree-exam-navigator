@@ -14,7 +14,7 @@ export function ReplaceScriptDialog({ script, examId, onClose }: { script: Scrip
     if (file.name.toUpperCase() !== script.file_path.split('/').at(-1)?.toUpperCase()) throw new Error('The PDF name must match the existing roll number and subject code.');
     await uploadScriptFile(script.file_path, file, () => {});
     await registerScript(examId, script.roll_no, script.file_path, file.size);
-  }, onSuccess: async () => { await queryClient.invalidateQueries(); onClose(); } });
+  }, onSuccess: async () => { await queryClient.invalidateQueries({ queryKey: ['answer-scripts', examId] }); onClose(); } });
   return <Dialog open onOpenChange={open => { if (!open && !mutation.isPending) onClose(); }}><DialogContent>
     <DialogTitle>Replace script of {script.roll_no}</DialogTitle>
     <DialogDescription>Replace only the uploaded PDF, named {script.file_path.split('/').at(-1)}. Scripts in evaluation cannot be replaced. No marks are edited.</DialogDescription>
