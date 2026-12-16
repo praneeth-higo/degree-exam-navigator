@@ -135,3 +135,16 @@ No new tables. `importTeachers` (server function, admin session verified first) 
 | `list_my_scripts(exam)` | assigned teacher | now also returns marks, the exam's maximum and the batch status, remark and dates; still roll number only |
 
 A trigger on `script_marks` blocks any change while the batch is pending approval or published, whoever makes it. Admin approval, return and publishing are a later phase.
+
+## Admin master control
+
+No new tables and no cascading app deletion. `admin_delete_record(entity, id)` is admin-only, locks the target row, deletes it with its audit entry in one transaction, and returns its now-unlinked private PDF paths for Storage API cleanup. Eligible entities are programme, subject, student, cycle, assessment, exam, answer script and past paper.
+
+- Programmes require subjects and students to be removed first; subjects require exams, papers and teacher assignments to be removed first.
+- Cycles require assessments to be removed first; assessments require exams to be removed first.
+- Students/exams with scripts, registrations, payments or result batches are protected. Scripts in evaluation or with marks/history cannot be deleted.
+- `admin_remove_schedule_pdf(assessment)` detaches only the official PDF and writes an audit entry; the assessment and schedule stay intact.
+- Login deletion uses a verified admin server function, `admin_check_delete_account`, then the Auth admin API. It preserves student records (`user_id` becomes null), requires teacher assignments to be removed first, blocks marks-history authors, and protects self-deletion and the last active admin.
+- `admin_edit_account` is service-only after authorization; it updates the account name and any linked student name together. Email and role are unchanged.
+- Past-paper read/insert/update/delete policies are separated: any active admin can edit the metadata, the original uploader is not editable, new uploads still bind to the signed-in uploader, and students/teachers remain read-only.
+- Private files are removed only after successful unlinking; cleanup failures are explicitly reported. Internal privileged maintenance can clean test fixtures, but the app exposes no such bypass.

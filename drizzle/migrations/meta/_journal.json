@@ -127,6 +127,13 @@
       "when": 1797320428275,
       "tag": "0017_allow_admin_past_paper_edits",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797429190243,
+      "tag": "0018_consolidate_past_paper_access",
+      "breakpoints": true
     }
   ]
 }

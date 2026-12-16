@@ -93,6 +93,16 @@ describe.skipIf(!url || !key || !secret)('Admin master-control live rules', () =
     expect((await remove(admin, 'student', pupil)).error?.message).toContain('payment history is protected');
     await service.from('payments').delete().eq('id', payment.data!.id);
   }, 30000);
+  it('lets an admin edit a paper from another uploader without changing its original uploader', async () => {
+    await service.from('question_papers').update({ uploaded_by: accounts[1]! }).eq('id', paper);
+    expect((await admin.from('question_papers').update({ title: 'Edited paper' }).eq('id', paper).select('title, uploaded_by')).data).toEqual([{ title: 'Edited paper', uploaded_by: accounts[1] }]);
+    expect((await admin.from('question_papers').update({ uploaded_by: accounts[0]! }).eq('id', paper)).error).not.toBeNull();
+    for (const api of [teacher, student]) {
+      const edited = await api.from('question_papers').update({ title: 'Not permitted' }).eq('id', paper).select('title');
+      expect(edited.data ?? []).toEqual([]);
+    }
+    expect((await service.from('question_papers').select('title').eq('id', paper)).data).toEqual([{ title: 'Edited paper' }]);
+  }, 30000);
   it('deletes unlinked exams, assessments, cycles, papers, students, subjects and programmes in deliberate order', async () => {
     expect((await remove(admin, 'exam', exam)).error).toBeNull();
     expect((await remove(admin, 'assessment', assessment)).error).toBeNull();
