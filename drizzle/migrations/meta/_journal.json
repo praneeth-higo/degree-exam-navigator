@@ -134,6 +134,13 @@
       "when": 1797429190243,
       "tag": "0018_consolidate_past_paper_access",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1798469608692,
+      "tag": "0019_admin_delete_record_static_sql",
+      "breakpoints": true
     }
   ]
 }
