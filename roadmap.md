@@ -145,5 +145,5 @@ Not in this phase: the admin approval screen (approve, return, publish) and stud
 ## Admin master control
 - [x] Add protected record deletion, account editing/deletion, and file removal.
 - [x] Add missing controls across built admin screens, preserving linked data and marks.
-- [ ] Verify access rules and actions in tests and the running app.
+- [x] Verify access rules and actions in tests and the running app: all eight temporary-record flows passed; private PDFs were removed; no fixture records remained. Final script/past-paper screens have no console or page errors. Full suite: 118 tests; final focused checks: 27 tests passed.
 - [x] Owner confirmed: block deletion until linked records are removed deliberately.
